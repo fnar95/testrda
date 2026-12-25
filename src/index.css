@@ -1,0 +1,179 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-scale: 1;
+  --surface-canvas: #f5f7f6;
+  --surface-card: #ffffff;
+  --surface-subtle: #eef2f0;
+  --ink-primary: #102420;
+  --ink-muted: #4b615c;
+  --border-hairline: #dce4e1;
+}
+
+.dark {
+  --surface-canvas: #0b1312;
+  --surface-card: #111c1a;
+  --surface-subtle: #182724;
+  --ink-primary: #eaf1ef;
+  --ink-muted: #9eb3ae;
+  --border-hairline: #213430;
+}
+
+@layer base {
+  html {
+    font-size: calc(16px * var(--font-scale));
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Cairo", "Tajawal", system-ui, -apple-system, sans-serif;
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    transition: background-color 180ms ease, color 180ms ease;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-body {
+  font-family: "Tajawal", "Cairo", sans-serif;
+}
+
+.font-code {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.en-block {
+  font-family: "Tajawal", "Cairo", system-ui, sans-serif;
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+
+.en-inline {
+  direction: ltr;
+  display: inline-block;
+  unicode-bidi: isolate;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3D Flip Card for Science Correction Cards */
+.flip-card {
+  perspective: 1100px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card.is-flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+/* Clean hidden scrollbar for horizontal tab strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle fade-in (compositor only) */
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-enter {
+  animation: panelEnter 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.shake-error {
+  animation: shakeX 240ms ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-enter,
+  .shake-error,
+  .flip-card-inner {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Professional A4 Print Styling */
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html {
+    font-size: 11pt !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .print-hidden {
+    display: none !important;
+  }
+}

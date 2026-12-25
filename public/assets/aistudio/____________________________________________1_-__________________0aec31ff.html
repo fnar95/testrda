@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تجميعات اختبارات مركزية رياضيات ثالث متوسط ف1 (١٤٤٧هـ) | إعداد المعلم رضا القطان</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+            tajawal: ['Tajawal', 'Cairo', 'sans-serif'],
+          },
+          colors: {
+            emeraldEdu: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            goldEdu: {
+              400: '#fbbf24',
+              500: '#d97706',
+              600: '#b45309',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --font-scale: 1;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: calc(16px * var(--font-scale));
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .math-text {
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      unicode-bidi: isolate;
+    }
+
+    /* تنسيق الطباعة الاحترافي للورق A4 */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 12mm 14mm 12mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11.5pt !important;
+      }
+
+      .no-print,
+      header .controls-bar,
+      .filter-section,
+      .toast-container,
+      .card-actions {
+        display: none !important;
+      }
+
+      .print-only-header {
+        display: block !important;
+        border-bottom: 2px solid #065f46;
+        padding-bottom: 8px;
+        margin-bottom: 14px;
+      }
+
+      .exam-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        margin-bottom: 14px !important;
+        padding: 12px !important;
+      }
+
+      .exam-card.print-hidden {
+        display: none !important;
+      }
+
+      .answer-box {
+        display: block !important;
+        background: #f8fafc !important;
+        border: 1px dashed #047857 !important;
+        color: #064e3b !important;
+      }
+    }
+
+    .print-only-header {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- ترويسة خاصة بالطباعة -->
+  <div class="print-only-header">
+    <div class="flex items-center justify-between text-sm">
+      <div>
+        <strong class="text-emerald-900 text-base">تجميعات الاختبارات المركزية — رياضيات ثالث متوسط (ف١ - ١٤٤٧هـ)</strong>
+        <div class="text-slate-600">إعداد وتصميم: المعلم رضا القطان</div>
+      </div>
+      <div class="text-left text-slate-600" id="print-scope-label">جميع المناطق</div>
+    </div>
+  </div>
+
+  <!-- الشريط العلوي والترويسة -->
+  <header class="bg-gradient-to-l from-emerald-900 via-emerald-800 to-slate-900 text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- الهوية والتوقيع -->
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center shrink-0">
+            <svg class="w-7 h-7 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight">
+                تجميعات الاختبارات المركزية — الرياضيات
+              </h1>
+              <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-amber-400 text-slate-950">
+                ف١ • ١٤٤٧هـ
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-emerald-100 mt-0.5">
+              الصف الثالث المتوسط • إعداد وتصميم: <span class="font-bold text-amber-300">المعلم رضا القطان</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- أزرار التحكم -->
+        <div class="controls-bar flex flex-wrap items-center gap-2">
+          <button id="btn-toggle-answers" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+            <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="answers-label">إظهار النماذج</span>
+          </button>
+
+          <button id="btn-quiz-mode" type="button" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+            </svg>
+            <span id="quiz-label">وضع الاختبار التفاعلي</span>
+          </button>
+
+          <button id="btn-print-all" type="button" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow transition" title="طباعة الصفحة أو الاختبار المحدد">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span>طباعة</span>
+          </button>
+
+          <!-- تكبير/تصغير الخط -->
+          <div class="flex items-center rounded-xl bg-white/10 border border-white/20 overflow-hidden">
+            <button id="font-dec" type="button" class="px-2.5 py-2 hover:bg-white/20 text-xs font-bold" title="تصغير الخط">أ-</button>
+            <button id="font-inc" type="button" class="px-2.5 py-2 hover:bg-white/20 text-xs font-bold" title="تكبير الخط">أ+</button>
+          </div>
+
+          <!-- الوضع الليلي -->
+          <button id="btn-theme" type="button" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 transition" title="تبديل الوضع الليلي/النهاري">
+            <svg id="theme-icon" class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
+
+    <!-- تنبيه منهجي حول الملف الأصلي -->
+    <div class="no-print mb-6 rounded-2xl border border-amber-300/60 bg-amber-50 dark:bg-amber-950/30 dark:border-amber-700/50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-start gap-3">
+        <svg class="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <p class="text-xs sm:text-sm text-amber-950 dark:text-amber-200 leading-relaxed">
+          <strong>ملاحظة مراجعة:</strong> تم تنظيم الأسئلة والنماذج المستخرجة من ملف التجميعات (٥٩ صفحة). نظراً لوجود بعض الرسوم البيانية والمعادلات الممسوحة ضوئياً في الملف الأصلي، يُنصح بمراجعة سريعة للرموز والتمثيلات البيانية عند الطباعة أو التدريب.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0 text-xs font-bold">
+        <span class="px-3 py-1.5 rounded-xl bg-emerald-700 text-white" id="stats-regions">١٠ مناطق</span>
+        <span class="px-3 py-1.5 rounded-xl bg-slate-800 text-amber-300" id="stats-questions">٠ سؤال</span>
+      </div>
+    </div>
+
+    <!-- شريط البحث والتبويبات -->
+    <section class="filter-section space-y-4 mb-6">
+      <div class="flex flex-col md:flex-row gap-3">
+        <div class="relative flex-1">
+          <input
+            id="search-input"
+            type="search"
+            placeholder="ابحث عن سؤال، مفهوم (مثل: المتطابقة، الميل، المتباينة، نظام معادلات)، أو منطقة..."
+            class="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 pr-11 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
+          />
+          <svg class="w-5 h-5 text-slate-400 absolute right-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+          </svg>
+        </div>
+
+        <button id="btn-reset-progress" type="button" class="px-4 py-3 rounded-2xl border border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-xs sm:text-sm font-bold transition shrink-0">
+          إعادة ضبط الإجابات
+        </button>
+      </div>
+
+      <!-- تبويبات المناطق -->
+      <div id="region-tabs" class="flex items-center gap-2 overflow-x-auto pb-2"></div>
+    </section>
+
+    <!-- شريط نتيجة الاختبار التفاعلي -->
+    <section id="quiz-score-banner" class="hidden no-print mb-6 rounded-2xl bg-gradient-to-l from-emerald-800 to-emerald-950 text-white p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-extrabold text-amber-300">نتيجة الاختبار التفاعلي</h2>
+        <p class="text-xs sm:text-sm text-emerald-100 mt-0.5">يتم حفظ إجاباتك تلقائياً في متصفحك (localStorage).</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="text-center bg-white/10 rounded-xl px-4 py-2">
+          <div class="text-xs text-emerald-200">الدرجة المحققة</div>
+          <div class="text-xl font-extrabold text-amber-300" id="score-value">0 / 0</div>
+        </div>
+        <div class="text-center bg-white/10 rounded-xl px-4 py-2">
+          <div class="text-xs text-emerald-200">النسبة</div>
+          <div class="text-xl font-extrabold" id="score-percent">0%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- حاوية بطاقات الاختبارات -->
+    <section id="exams-container" class="space-y-6"></section>
+
+    <!-- رسالة عدم وجود نتائج -->
+    <div id="empty-state" class="hidden text-center py-16 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">
+      <p class="text-base font-bold text-slate-600 dark:text-slate-300">لا توجد اختبارات أو أسئلة مطابقة لبحثك الحالي.</p>
+      <button id="btn-clear-search" type="button" class="mt-4 px-5 py-2 rounded-xl bg-emerald-700 text-white text-sm font-bold hover:bg-emerald-600 transition">
+        عرض جميع المناطق
+      </button>
+    </div>
+  </main>
+
+  <!-- التذييل -->
+  <footer class="no-print bg-slate-900 text-slate-300 border-t border-emerald-800/60 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div>
+        <span class="font-bold text-white">إعداد وتصميم: المعلم رضا القطان</span>
+        <span class="mx-2 text-emerald-500">•</span>
+        <span>معلم الرياضيات — الصف الثالث المتوسط (الفصل الدراسي الأول ١٤٤٧هـ)</span>
+      </div>
+      <div class="text-slate-400">
+        منصة تفاعلية قابلة للطباعة (A4)
+      </div>
+    </div>
+  </footer>
+
+  <!-- حاوية الإشعارات -->
+  <div class="toast-container fixed bottom-5 left-5 z-50 space-y-2" id="toast-container"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // بيانات الاختبارات المركزية المستخرجة والمنظمة حسب المناطق التعليمية
+      const EXAMS_DATA = [
+        {
+          id: 'jeddah',
+          region: 'جدة',
+          title: 'الإدارة العامة للتعليم بمحافظة جدة',
+          pages: 'الصفحات ٢ - ٩',
+          duration: 'ساعتان ونصف',
+          totalScore: 40,
+          notes: 'يتضمن نموذج إجابة معتمد ومسائل في المعادلات، القيمة المطلقة، المتباينات، وأنظمة المعادلات.',
+          questions: [
+            {
+              id: 'jd-1',
+              type: 'mcq',
+              prompt: 'حل المعادلة: ص = ٧ + (٢٩ - ٩) ÷ ٢ هو:',
+              options: ['١١,٥', '١٧', '١٩', '٢٠'],
+              answer: '١٧',
+              modelNote: 'نحسب ما داخل القوس (٢٠)، ثم القسمة على ٢ (١٠)، ثم الجمع مع ٧ = ١٧.'
+            },
+            {
+              id: 'jd-2',
+              type: 'mcq',
+              prompt: 'مجموعة حل المعادلة |ص + ٢| = ٤ هي:',
+              options: ['{٢، -٦}', '{٦، -٢}', '{٤، -٤}', 'Ø'],
+              answer: '{٢، -٦}',
+              modelNote: 'ص + ٢ = ٤ ⇐ ص = ٢ ، أو ص + ٢ = -٤ ⇐ ص = -٦.'
+            },
+            {
+              id: 'jd-3',
+              type: 'mcq',
+              prompt: 'إذا كان د(س) = ٤س + ٦، فإن قيمة د(٣) + ١ تساوي:',
+              options: ['١٧', '١٨', '١٩', '٢٠'],
+              answer: '١٩',
+              modelNote: 'د(٣) = ٤(٣) + ٦ = ١٨ ، ثم ١٨ + ١ = ١٩.'
+            },
+            {
+              id: 'jd-4',
+              type: 'tf',
+              prompt: 'المعادلة التي تكون صحيحة لجميع قيم المتغير فيها تسمى متطابقة.',
+              answer: 'صح',
+              modelNote: 'عبارة صحيحة.'
+            },
+            {
+              id: 'jd-5',
+              type: 'tf',
+              prompt: 'الصيغة التي كتبت بها المعادلة: ص + ٦ = ٢(س - ٤) هي صيغة الميل والمقطع.',
+              answer: 'خطأ',
+              modelNote: 'هذه صيغة الميل ونقطة.'
+            }
+          ]
+        },
+        {
+          id: 'tabuk',
+          region: 'تبوك',
+          title: 'الإدارة العامة للتعليم بمنطقة تبوك',
+          pages: 'الصفحات ١٠ - ١٣',
+          duration: 'ساعتان ونصف',
+          totalScore: 40,
+          notes: 'أسئلة متنوعة تشمل تعريف الدالة، المتتابعات الحسابية، والميل.',
+          questions: [
+            {
+              id: 'tb-1',
+              type: 'mcq',
+              prompt: 'الجملة الرياضية التي تحتوي عبارات جبرية ورموز تسمى:',
+              options: ['الجملة المفتوحة', 'المعادلة', 'مجموعة الحل', 'مجموعة التعويض'],
+              answer: 'الجملة المفتوحة',
+              modelNote: 'الجملة المفتوحة تحتوي عبارات جبرية ورموزاً.'
+            },
+            {
+              id: 'tb-2',
+              type: 'mcq',
+              prompt: 'حل المعادلة: ٢س + ٥ = ١٥ هو:',
+              options: ['س = ٥', 'س = ١٠', 'س = -٥', 'س = -١٠'],
+              answer: 'س = ٥',
+              modelNote: '٢س = ١٠ ⇐ س = ٥.'
+            },
+            {
+              id: 'tb-3',
+              type: 'mcq',
+              prompt: 'ميل المستقيم الرأسي يساوي:',
+              options: ['موجب', 'سالب', 'صفر', 'غير معرف'],
+              answer: 'غير معرف',
+              modelNote: 'لأن المقام في فرق السينات يساوي صفراً.'
+            },
+            {
+              id: 'tb-4',
+              type: 'tf',
+              prompt: 'يسمى المتغير الذي يعتمد في قيمته على قيم المتغير المستقل بالمتغير التابع.',
+              answer: 'صح',
+              modelNote: 'عبارة صحيحة.'
+            }
+          ]
+        },
+        {
+          id: 'aseer',
+          region: 'عسير',
+          title: 'الإدارة العامة للتعليم بمنطقة عسير',
+          pages: 'الصفحات ١٤ - ٢١',
+          duration: 'ساعتان ونصف',
+          totalScore: 40,
+          notes: 'مرفق بنموذج إجابة وتمثيلات بيانية للمستقيمات وأنظمة المعادلات.',
+          questions: [
+            {
+              id: 'as-1',
+              type: 'mcq',
+              prompt: 'معادلة المستقيم الذي ميله = ٥ ومقطعه الصادي = ٨ بصيغة الميل والمقطع هي:',
+              options: ['ص = ٥س + ٨', 'ص = ٨س + ٥', 'ص + ٥س = ٨', 'ص = -٥س + ٨'],
+              answer: 'ص = ٥س + ٨',
+              modelNote: 'الصيغة العامة: ص = م س + ب.'
+            },
+            {
+              id: 'as-2',
+              type: 'mcq',
+              prompt: 'أي الطرائق الآتية ليست طريقة جبرية لحل أنظمة المعادلات الخطية؟',
+              options: ['التعويض', 'الحذف بالجمع', 'التمثيل البياني', 'الحذف بالضرب'],
+              answer: 'التمثيل البياني',
+              modelNote: 'التمثيل البياني طريقة هندسية/بيانية.'
+            },
+            {
+              id: 'as-3',
+              type: 'tf',
+              prompt: 'تستعمل القسمة لحل المتباينة التي تتضمن عملية الضرب، مثل ٩ت > ٢٧.',
+              answer: 'صح',
+              modelNote: 'عبارة صحيحة.'
+            }
+          ]
+        },
+        {
+          id: 'albaha',
+          region: 'الباحة',
+          title: 'الإدارة العامة للتعليم بالباحة',
+          pages: 'الصفحات ٢٢ - ٢٥',
+          duration: 'ساعتان',
+          totalScore: 40,
+          notes: 'يركز على العلاقات والدوال، المتباينات المركبة، ونظرية الأعداد.',
+          questions: [
+            {
+              id: 'bh-1',
+              type: 'mcq',
+              prompt: 'المجال في العلاقة {(٤، ٣)، (-٢، ٢)، (٥، ٦)} هو:',
+              options: ['{٤، -٢، ٥}', '{٣، ٢، ٦}', '{٤، ٢، ٥}', 'Ø'],
+              answer: '{٤، -٢، ٥}',
+              modelNote: 'المجال هو مجموعة الإحداثيات السينية.'
+            },
+            {
+              id: 'bh-2',
+              type: 'tf',
+              prompt: 'يُصنف النظام إذا كان له حل واحد على الأقل بأنه نظام متسق.',
+              answer: 'صح',
+              modelNote: 'عبارة صحيحة.'
+            }
+          ]
+        },
+        {
+          id: 'najran',
+          region: 'نجران',
+          title: 'الإدارة العامة للتعليم بمنطقة نجران',
+          pages: 'الصفحات ٣٠ - ٣٤',
+          duration: 'ساعتان ونصف',
+          totalScore: 40,
+          notes: 'يتضمن تعليمات الاختبار وأسئلة تطبيقية في النماذج الخطية.',
+          questions: [
+            {
+              id: 'nj-1',
+              type: 'mcq',
+              prompt: 'إذا لم يكن لنظام المعادلات أي حل يسمى:',
+              options: ['نظام غير متسق', 'نظام غير مستقل', 'نظام مستقل', 'نظام متسق'],
+              answer: 'نظام غير متسق',
+              modelNote: 'المستقيمان متوازيان ولا يتقاطعان.'
+            },
+            {
+              id: 'nj-2',
+              type: 'tf',
+              prompt: 'إذا كان |س| = ٤ فإن س = ٤ أو س = -٤.',
+              answer: 'صح',
+              modelNote: 'عبارة صحيحة.'
+            }
+          ]
+        },
+        {
+          id: 'taif',
+          region: 'الطائف',
+          title: 'الإدارة العامة للتعليم بمحافظة الطائف',
+          pages: 'الصفحات ٣٥ - ٤٢',
+          duration: 'ساعتان ونصف',
+          totalScore: 40,
+          notes: 'يشمل نموذج إجابة وأسئلة تحليلية للتمثيلات البيانية والجداول.',
+          questions: [
+            {
+              id: 'tf-1',
+              type: 'mcq',
+              prompt: 'المتغير المستقل للعلاقة (يزداد ضغط الهواء داخل إطار السيارة مع ازدياد درجة الحرارة) هو:',
+              options: ['درجة الحرارة', 'ضغط الهواء', 'إطار السيارة', 'حركة السيارة'],
+              answer: 'درجة الحرارة',
+              modelNote: 'درجة الحرارة هي المؤثر (المستقل).'
+            },
+            {
+              id: 'tf-2',
+              type: 'tf',
+              prompt: 'جميع المستقيمات الأفقية ميلها غير معرف.',
+              answer: 'خطأ',
+              modelNote: 'ميل المستقيم الأفقي يساوي صفراً.'
+            }
+          ]
+        },
+        {
+          id: 'northern',
+          region: 'الحدود الشمالية',
+          title: 'الإدارة العامة للتعليم بمنطقة الحدود الشمالية',
+          pages: 'الصفحات ٤٣ - ٤٦',
+          duration: 'ساعتان ونصف',
+          totalScore: 40,
+          notes: 'نموذج إجابة مفصل مع خطوات الحل والتمثيل البياني.',
+          questions: [
+            {
+              id: 'nb-1',
+              type: 'mcq',
+              prompt: 'إذا كانت د(س) = ٢س + ٣، فإن د(١) تساوي:',
+              options: ['٥', '٣', '٢', '٦'],
+              answer: '٥',
+              modelNote: 'د(١) = ٢(١) + ٣ = ٥.'
+            },
+            {
+              id: 'nb-2',
+              type: 'tf',
+              prompt: 'إذا كان مجموع ارتفاعي برج المملكة والفيصلية ٥٦٧م والفرق ٣٣م، فإن ارتفاع المملكة ٣٠٠م.',
+              answer: 'صح',
+              modelNote: 'عبارة صحيحة.'
+            }
+          ]
+        },
+        {
+          id: 'jouf',
+          region: 'الجوف',
+          title: 'الإدارة العامة للتعليم بمنطقة الجوف',
+          pages: 'الصفحات ٤٧ - ٥١',
+          duration: 'ساعتان ونصف',
+          totalScore: 40,
+          notes: 'تحتوي بعض الصفحات على علامات مائية ومسح ضوئي يحتاج مراجعة عند الطباعة.',
+          questions: [
+            {
+              id: 'jf-1',
+              type: 'mcq',
+              prompt: 'في المتتابعة الحسابية ٤، ٩، ١٤، ١٩، ... الأساس يساوي:',
+              options: ['٥', '٤', '-٥', '٣'],
+              answer: '٥',
+              modelNote: 'الفرق الثابت بين كل حد والذي يليه هو ٥.'
+            },
+            {
+              id: 'jf-2',
+              type: 'tf',
+              prompt: 'المعادلة ٥ل + ٦ = ٥ل + ٦ تمثل متطابقة.',
+              answer: 'صح',
+              modelNote: 'الطرفان متطابقان لجميع قيم ل.'
+            }
+          ]
+        },
+        {
+          id: 'hail',
+          region: 'حائل',
+          title: 'الإدارة العامة للتعليم بمنطقة حائل',
+          pages: 'الصفحات ٥٢ - ٥٥',
+          duration: 'ساعتان ونصف',
+          totalScore: 40,
+          notes: 'اختبار المدارس المدمجة مع أسئلة اختيار من متعدد وصح/خطأ ومطابقة.',
+          questions: [
+            {
+              id: 'hl-1',
+              type: 'mcq',
+              prompt: 'في المتتابعة الحسابية يُسمى الفرق بين الحدين المتتالين:',
+              options: ['الأساس', 'المجال', 'المدى', 'الحد الثابت'],
+              answer: 'الأساس',
+              modelNote: 'يُرمز له عادة بالرمز (د).'
+            },
+            {
+              id: 'hl-2',
+              type: 'tf',
+              prompt: 'عند ضرب طرفي متباينة صحيحة في عدد سالب يتغير اتجاه إشارة المتباينة.',
+              answer: 'صح',
+              modelNote: 'قاعدة أساسية في المتباينات.'
+            }
+          ]
+        },
+        {
+          id: 'eastern',
+          region: 'الشرقية',
+          title: 'الإدارة العامة للتعليم بالمنطقة الشرقية',
+          pages: 'الصفحات ٥٦ - ٥٩',
+          duration: 'ساعتان ونصف',
+          totalScore: 40,
+          notes: 'تتضمن مسائل لفظية ومعدلات تغير وأنظمة معادلات.',
+          questions: [
+            {
+              id: 'ea-1',
+              type: 'mcq',
+              prompt: 'يسمى النظام الذي له عدد لا نهائي من الحلول نظاماً:',
+              options: ['متسقاً وغير مستقل', 'متسقاً ومستقلاً', 'غير متسق', 'غير مكتمل'],
+              answer: 'متسقاً وغير مستقل',
+              modelNote: 'المستقيمان منطبقان.'
+            },
+            {
+              id: 'ea-2',
+              type: 'tf',
+              prompt: 'قيمة الدالة د(س) = ٣س - ١ عندما س = ٣ هي ٨.',
+              answer: 'صح',
+              modelNote: '٣(٣) - ١ = ٨.'
+            }
+          ]
+        }
+      ];
+
+      // حالة التطبيق المحفوظة
+      const STORAGE_KEY = 'rida_qattan_math_f1_1447_v1';
+      let state = {
+        activeRegion: 'all',
+        searchQuery: '',
+        showAnswers: false,
+        quizMode: false,
+        fontScale: 1,
+        darkMode: false,
+        userAnswers: {}
+      };
+
+      // تحميل الحالة من localStorage بأمان
+      function loadState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            state = { ...state, ...parsed };
+          }
+        } catch (err) {
+          console.warn('تعذر قراءة التخزين المحلي:', err);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.warn('تعذر حفظ التخزين المحلي:', err);
+        }
+      }
+
+      function showToast(message) {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = 'px-4 py-2.5 rounded-xl bg-slate-900 text-amber-300 border border-amber-400/40 shadow-lg text-xs sm:text-sm font-bold';
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => toast.remove(), 2600);
+      }
+
+      function applyThemeAndFont() {
+        document.documentElement.classList.toggle('dark', state.darkMode);
+        document.documentElement.style.setProperty('--font-scale', state.fontScale);
+        document.getElementById('answers-label').textContent = state.showAnswers ? 'إخفاء النماذج' : 'إظهار النماذج';
+        document.getElementById('quiz-label').textContent = state.quizMode ? 'إنهاء وضع الاختبار' : 'وضع الاختبار التفاعلي';
+      }
+
+      function renderTabs() {
+        const tabsEl = document.getElementById('region-tabs');
+        const tabs = [{ id: 'all', label: 'عرض الكل' }, ...EXAMS_DATA.map(d => ({ id: d.id, label: d.region }))];
+
+        tabsEl.innerHTML = tabs.map(tab => {
+          const isActive = state.activeRegion === tab.id;
+          return `
+            <button
+              type="button"
+              data-region="${tab.id}"
+              class="region-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition border ${
+                isActive
+                  ? 'bg-emerald-700 text-white border-emerald-700 shadow-sm'
+                  : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-emerald-500'
+              }"
+            >
+              ${tab.label}
+            </button>
+          `;
+        }).join('');
+
+        tabsEl.querySelectorAll('.region-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeRegion = btn.dataset.region;
+            saveState();
+            renderAll();
+          });
+        });
+      }
+
+      function getFilteredExams() {
+        const q = state.searchQuery.trim().toLowerCase();
+        return EXAMS_DATA.filter(exam => {
+          const matchesRegion = state.activeRegion === 'all' || exam.id === state.activeRegion;
+          if (!matchesRegion) return false;
+          if (!q) return true;
+
+          const inMeta = (exam.region + ' ' + exam.title + ' ' + exam.notes).toLowerCase().includes(q);
+          const inQuestions = exam.questions.some(item =>
+            item.prompt.toLowerCase().includes(q) ||
+            item.answer.toLowerCase().includes(q) ||
+            (item.options && item.options.some(o => o.toLowerCase().includes(q)))
+          );
+          return inMeta || inQuestions;
+        });
+      }
+
+      function updateScoreBanner() {
+        const banner = document.getElementById('quiz-score-banner');
+        if (!state.quizMode) {
+          banner.classList.add('hidden');
+          return;
+        }
+        banner.classList.remove('hidden');
+
+        const filtered = getFilteredExams();
+        const allQ = filtered.flatMap(e => e.questions);
+        let correct = 0;
+        allQ.forEach(q => {
+          if (state.userAnswers[q.id] === q.answer) correct++;
+        });
+
+        const total = allQ.length;
+        const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+        document.getElementById('score-value').textContent = `${correct} / ${total}`;
+        document.getElementById('score-percent').textContent = `${pct}%`;
+      }
+
+      function renderExams() {
+        const container = document.getElementById('exams-container');
+        const emptyState = document.getElementById('empty-state');
+        const filtered = getFilteredExams();
+
+        const totalQuestions = EXAMS_DATA.reduce((sum, e) => sum + e.questions.length, 0);
+        document.getElementById('stats-questions').textContent = `${totalQuestions} سؤال تفاعلي`;
+
+        const activeTabObj = EXAMS_DATA.find(e => e.id === state.activeRegion);
+        document.getElementById('print-scope-label').textContent = activeTabObj ? activeTabObj.title : 'جميع المناطق التعليمية';
+
+        if (filtered.length === 0) {
+          container.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          updateScoreBanner();
+          return;
+        }
+        emptyState.classList.add('hidden');
+
+        container.innerHTML = filtered.map(exam => {
+          const questionsHtml = exam.questions.map((q, idx) => {
+            const selected = state.userAnswers[q.id] || '';
+            const isAnswered = Boolean(selected);
+            const isCorrect = selected === q.answer;
+
+            let choicesHtml = '';
+            if (q.type === 'mcq') {
+              choicesHtml = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">
+                  ${q.options.map(opt => {
+                    const isSelected = selected === opt;
+                    let cls = 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-emerald-500';
+                    if (state.quizMode && isSelected) {
+                      cls = isCorrect
+                        ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-bold'
+                        : 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200 font-bold';
+                    } else if (state.showAnswers && opt === q.answer) {
+                      cls = 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-bold';
+                    }
+                    return `
+                      <button
+                        type="button"
+                        data-qid="${q.id}"
+                        data-val="${opt}"
+                        class="choice-btn text-right px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition ${cls}"
+                      >
+                        ${opt}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              `;
+            } else {
+              choicesHtml = `
+                <div class="flex items-center gap-2 mt-3">
+                  ${['صح', 'خطأ'].map(opt => {
+                    const isSelected = selected === opt;
+                    let cls = 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-emerald-500';
+                    if (state.quizMode && isSelected) {
+                      cls = isCorrect
+                        ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-bold'
+                        : 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200 font-bold';
+                    } else if (state.showAnswers && opt === q.answer) {
+                      cls = 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-bold';
+                    }
+                    return `
+                      <button
+                        type="button"
+                        data-qid="${q.id}"
+                        data-val="${opt}"
+                        class="choice-btn px-5 py-2 rounded-xl border text-xs sm:text-sm font-bold transition ${cls}"
+                      >
+                        ${opt}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              `;
+            }
+
+            const feedbackBadge = state.quizMode && isAnswered
+              ? `<span class="text-xs px-2.5 py-0.5 rounded-full font-bold ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${isCorrect ? 'إجابة صحيحة' : 'تحتاج مراجعة'}</span>`
+              : '';
+
+            const modelBox = state.showAnswers
+              ? `
+                <div class="answer-box mt-3 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 p-3 text-xs sm:text-sm text-emerald-950 dark:text-emerald-200">
+                  <strong>الإجابة النموذجية:</strong> ${q.answer} — <span class="text-slate-700 dark:text-slate-300">${q.modelNote}</span>
+                </div>
+              `
+              : '';
+
+            return `
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+                <div class="flex items-start justify-between gap-2">
+                  <p class="font-bold text-sm sm:text-base math-text">
+                    <span class="text-emerald-700 dark:text-amber-400 ml-1">${idx + 1}.</span>
+                    ${q.prompt}
+                  </p>
+                  ${feedbackBadge}
+                </div>
+                ${choicesHtml}
+                ${modelBox}
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <article class="exam-card rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 shadow-sm p-5 sm:p-6">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-emerald-900 text-amber-300 text-xs font-extrabold">${exam.region}</span>
+                    <h2 class="text-base sm:text-xl font-extrabold text-slate-900 dark:text-white">${exam.title}</h2>
+                  </div>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                    ${exam.pages} • الزمن: ${exam.duration} • الدرجة: ${exam.totalScore} • ${exam.notes}
+                  </p>
+                </div>
+
+                <div class="card-actions flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    data-print-region="${exam.id}"
+                    class="print-card-btn px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950 dark:hover:bg-emerald-900 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 text-xs font-bold flex items-center gap-1.5 transition"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                    </svg>
+                    <span>طباعة الاختبار</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="mt-4 space-y-3">
+                ${questionsHtml}
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // ربط أحداث الاختيار
+        container.querySelectorAll('.choice-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const qid = btn.dataset.qid;
+            const val = btn.dataset.val;
+            state.userAnswers[qid] = val;
+            if (!state.quizMode) {
+              state.quizMode = true;
+            }
+            saveState();
+            renderAll();
+          });
+        });
+
+        // ربط أزرار طباعة البطاقة المحددة
+        container.querySelectorAll('.print-card-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.dataset.printRegion;
+            const cards = container.querySelectorAll('.exam-card');
+            cards.forEach(card => {
+              const matches = card.querySelector(`[data-print-region="${targetId}"]`) !== null;
+              card.classList.toggle('print-hidden', !matches);
+            });
+            const targetExam = EXAMS_DATA.find(e => e.id === targetId);
+            document.getElementById('print-scope-label').textContent = targetExam ? targetExam.title : '';
+            window.print();
+            setTimeout(() => {
+              cards.forEach(card => card.classList.remove('print-hidden'));
+            }, 400);
+          });
+        });
+
+        updateScoreBanner();
+      }
+
+      function renderAll() {
+        applyThemeAndFont();
+        renderTabs();
+        renderExams();
+      }
+
+      function bindEvents() {
+        document.getElementById('btn-toggle-answers').addEventListener('click', () => {
+          state.showAnswers = !state.showAnswers;
+          saveState();
+          renderAll();
+          showToast(state.showAnswers ? 'تم إظهار نماذج الإجابة' : 'تم إخفاء نماذج الإجابة');
+        });
+
+        document.getElementById('btn-quiz-mode').addEventListener('click', () => {
+          state.quizMode = !state.quizMode;
+          saveState();
+          renderAll();
+          showToast(state.quizMode ? 'تم تفعيل وضع الاختبار التفاعلي' : 'تم إنهاء وضع الاختبار');
+        });
+
+        document.getElementById('btn-print-all').addEventListener('click', () => {
+          window.print();
+        });
+
+        document.getElementById('font-inc').addEventListener('click', () => {
+          state.fontScale = Math.min(1.25, Number((state.fontScale + 0.05).toFixed(2)));
+          saveState();
+          applyThemeAndFont();
+          showToast('تم تكبير الخط');
+        });
+
+        document.getElementById('font-dec').addEventListener('click', () => {
+          state.fontScale = Math.max(0.85, Number((state.fontScale - 0.05).toFixed(2)));
+          saveState();
+          applyThemeAndFont();
+          showToast('تم تصغير الخط');
+        });
+
+        document.getElementById('btn-theme').addEventListener('click', () => {
+          state.darkMode = !state.darkMode;
+          saveState();
+          applyThemeAndFont();
+        });
+
+        const searchInput = document.getElementById('search-input');
+        searchInput.value = state.searchQuery;
+        searchInput.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          saveState();
+          renderExams();
+        });
+
+        document.getElementById('btn-reset-progress').addEventListener('click', () => {
+          state.userAnswers = {};
+          saveState();
+          renderExams();
+          showToast('تمت إعادة ضبط إجابات الطالب');
+        });
+
+        document.getElementById('btn-clear-search').addEventListener('click', () => {
+          state.searchQuery = '';
+          state.activeRegion = 'all';
+          searchInput.value = '';
+          saveState();
+          renderAll();
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        loadState();
+        bindEvents();
+        renderAll();
+      });
+    })();
+  </script>
+</body>
+</html>

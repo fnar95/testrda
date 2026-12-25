@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تجميعات الاختبارات المركزية - إنجليزي ثالث متوسط ف1 1447هـ</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo (Arabic) & Inter (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#2563eb',
+              600: '#1d4ed8',
+              700: '#1e3a8a',
+              800: '#172554',
+              900: '#0f172a',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          },
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            english: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .en-text {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: isolate;
+    }
+    .en-inline {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      display: inline-block;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .tab-active {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      box-shadow: 0 4px 6px -1px rgba(30, 58, 138, 0.2);
+    }
+    .match-selected {
+      ring: 2px;
+      border-color: #f59e0b !important;
+      background-color: #fffbeb !important;
+    }
+    .match-correct {
+      border-color: #10b981 !important;
+      background-color: #ecfdf5 !important;
+      color: #065f46 !important;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    .match-wrong {
+      border-color: #ef4444 !important;
+      background-color: #fef2f2 !important;
+      animation: shake 0.3s ease-in-out;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Print Styles */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt;
+      }
+      header, nav, footer, #toast-container, .no-print, button, select {
+        display: none !important;
+      }
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .tab-content:not(.hidden) {
+        display: block !important;
+      }
+      #print-header {
+        display: block !important;
+        border: 2px solid #1e3a8a;
+        border-radius: 12px;
+        padding: 12px 16px;
+        margin-bottom: 16px;
+        background: #f8fafc !important;
+      }
+      .shadow-sm, .shadow-md, .shadow-lg {
+        box-shadow: none !important;
+      }
+      .bg-white, .bg-slate-50 {
+        background: #ffffff !important;
+        break-inside: avoid;
+      }
+      .answer-key-badge.hidden-key {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container (No alert() allowed) -->
+  <div id="toast-container" class="fixed bottom-4 left-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Print-Only Header -->
+  <div id="print-header" class="hidden">
+    <div class="flex items-center justify-between border-b border-slate-300 pb-2 mb-2">
+      <div>
+        <div class="text-base font-extrabold text-brand-900">تجميعات الاختبارات المركزية — اللغة الإنجليزية (ثالث متوسط • ف1 ١٤٤٧هـ)</div>
+        <div id="print-section-title" class="text-xs font-bold text-slate-600 mt-0.5">القسم: الرئيسية والإحصائيات</div>
+      </div>
+      <div class="text-left text-xs font-extrabold text-brand-800">
+        إعداد وتصميم: المعلم رضا القطان
+      </div>
+    </div>
+    <div class="grid grid-cols-3 gap-3 text-xs text-slate-700">
+      <div>اسم الطالب/ة: ______________________</div>
+      <div>الفصل: ___________</div>
+      <div id="print-score-line">الدرجة: _____ / 40</div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="bg-gradient-to-l from-brand-800 via-brand-700 to-brand-900 text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-gold-500/20 border border-gold-400/40 flex items-center justify-center text-gold-400 text-xl shrink-0">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-extrabold leading-tight">تجميعات الاختبارات المركزية — اللغة الإنجليزية</h1>
+            <p class="text-xs sm:text-sm text-blue-200 mt-0.5">
+              الصف الثالث المتوسط | الفصل الدراسي الأول ١٤٤٧هـ |
+              <span class="px-2 py-0.5 rounded-md bg-gold-500/20 text-gold-300 font-bold">إعداد وتصميم: المعلم رضا القطان</span>
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 self-start md:self-auto no-print">
+          <button id="toggle-key-btn" onclick="toggleAnswerKey()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-eye text-gold-400"></i>
+            <span>إظهار نموذج الإجابة</span>
+          </button>
+          <button onclick="openPrintDialog()" class="px-3 py-1.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-brand-900 text-xs font-extrabold transition flex items-center gap-1.5 shadow-sm">
+            <i class="fa-solid fa-print"></i>
+            <span>طباعة / حفظ PDF</span>
+          </button>
+          <button onclick="resetAllProgress()" class="px-3 py-1.5 rounded-xl bg-red-500/20 hover:bg-red-500/30 border border-red-400/30 text-red-100 text-xs font-semibold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-rotate-right"></i>
+            تصفير التقدم
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-white rounded-2xl p-2 shadow-sm border border-slate-200/80 overflow-x-auto">
+      <div class="flex items-center gap-1.5 min-w-max">
+        <button data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-btn tab-active px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <i class="fa-solid fa-chart-pie"></i> الرئيسية والإحصائيات
+        </button>
+        <button data-tab="exams" onclick="switchTab('exams')" class="nav-btn text-slate-600 hover:bg-slate-100 px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <i class="fa-solid fa-file-signature"></i> الاختبارات المركزية (9)
+        </button>
+        <button data-tab="grammar" onclick="switchTab('grammar')" class="nav-btn text-slate-600 hover:bg-slate-100 px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <i class="fa-solid fa-spell-check"></i> القواعد (<span class="en-inline">Grammar</span>)
+        </button>
+        <button data-tab="vocab" onclick="switchTab('vocab')" class="nav-btn text-slate-600 hover:bg-slate-100 px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <i class="fa-solid fa-book-open"></i> المفردات (<span class="en-inline">Vocabulary</span>)
+        </button>
+        <button data-tab="reading" onclick="switchTab('reading')" class="nav-btn text-slate-600 hover:bg-slate-100 px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <i class="fa-solid fa-newspaper"></i> استيعاب المقروء (<span class="en-inline">Reading</span>)
+        </button>
+        <button data-tab="orthography" onclick="switchTab('orthography')" class="nav-btn text-slate-600 hover:bg-slate-100 px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <i class="fa-solid fa-pen-nib"></i> الإملاء (<span class="en-inline">Orthography</span>)
+        </button>
+        <button data-tab="composition" onclick="switchTab('composition')" class="nav-btn text-slate-600 hover:bg-slate-100 px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <i class="fa-solid fa-feather-pointed"></i> التعبير الموجه (<span class="en-inline">Writing</span>)
+        </button>
+      </div>
+    </nav>
+
+    <!-- TAB 1: DASHBOARD -->
+    <section id="tab-dashboard" class="tab-content fade-in space-y-6">
+      <!-- Welcome Banner -->
+      <div class="bg-gradient-to-l from-brand-700 to-indigo-800 rounded-3xl p-6 sm:p-8 text-white shadow-md relative overflow-hidden">
+        <div class="relative z-10 max-w-3xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-gold-500/20 text-gold-300 border border-gold-400/30 text-xs font-bold mb-3">
+            منصة المراجعة التفاعلية الشاملة • ١٤٤٧هـ
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">استعد للاختبار النهائي بثقة وتفوّق!</h2>
+          <p class="text-blue-100 text-sm sm:text-base leading-relaxed mb-5">
+            تضم هذه المنصة جميع أسئلة ونماذج الاختبارات المركزية من <strong>9 إدارات تعليمية</strong> (جدة، الحدود الشمالية، عسير، القصيم، تبوك، الباحة، المنطقة الشرقية، الجوف، والأحساء) مقسمة تفاعلياً مع تصحيح فوري وإظهار الدرجة من 40.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="switchTab('exams')" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-brand-900 font-bold text-sm transition shadow-md flex items-center gap-2">
+              <i class="fa-solid fa-play"></i> ابدأ حل النماذج المركزية
+            </button>
+            <button onclick="switchTab('grammar')" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/20 font-bold text-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-dumbbell"></i> تدرب حسب المهارة
+            </button>
+          </div>
+        </div>
+        <i class="fa-solid fa-award absolute -bottom-8 -left-8 text-[180px] text-white/5 pointer-events-none"></i>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-slate-500">الإدارات التعليمية</span>
+            <div class="w-9 h-9 rounded-xl bg-blue-50 text-brand-600 flex items-center justify-center"><i class="fa-solid fa-building-columns"></i></div>
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-brand-800">9</div>
+          <div class="text-xs text-slate-400 mt-1">نماذج مركزية شاملة</div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-slate-500">النماذج المُنجزة</span>
+            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-circle-check"></i></div>
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-700"><span id="stat-completed-exams">0</span> / 9</div>
+          <div class="text-xs text-slate-400 mt-1" id="stat-progress-text">التقدم العام 0%</div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-slate-500">أعلى درجة محققة</span>
+            <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-trophy"></i></div>
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-amber-600"><span id="stat-best-score">0</span> <span class="text-sm font-bold text-slate-400">/ 40</span></div>
+          <div class="text-xs text-slate-400 mt-1">مقياس الاختبار النهائي</div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-slate-500">التدريبات المحلولة</span>
+            <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center"><i class="fa-solid fa-bolt"></i></div>
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-indigo-700" id="stat-answered-count">0</div>
+          <div class="text-xs text-slate-400 mt-1">سؤالاً تم التحقق منه</div>
+        </div>
+      </div>
+
+      <!-- Progress Bar & Skill Shortcuts -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <h3 class="font-extrabold text-base text-brand-900 mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-layer-group text-brand-600"></i> أقسام المراجعة التفاعلية
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button onclick="switchTab('grammar')" class="p-4 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/50 transition text-right flex items-start gap-3 group">
+              <div class="w-10 h-10 rounded-xl bg-blue-100 text-brand-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition"><i class="fa-solid fa-spell-check"></i></div>
+              <div>
+                <div class="font-bold text-sm text-brand-900">القواعد اللغوية (Grammar)</div>
+                <div class="text-xs text-slate-500 mt-0.5">24 سؤالاً منوعاً: الأزمنة، المبني للمجهول، المقارنة، <span class="en-inline">used to</span></div>
+              </div>
+            </button>
+            <button onclick="switchTab('vocab')" class="p-4 rounded-xl border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/50 transition text-right flex items-start gap-3 group">
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition"><i class="fa-solid fa-book-open"></i></div>
+              <div>
+                <div class="font-bold text-sm text-brand-900">المفردات والتوصيل (Vocabulary)</div>
+                <div class="text-xs text-slate-500 mt-0.5">اختيار من متعدد + ألعاب توصيل تفاعلية للكلمات ومعانيها</div>
+              </div>
+            </button>
+            <button onclick="switchTab('reading')" class="p-4 rounded-xl border border-slate-200 hover:border-amber-500 hover:bg-amber-50/50 transition text-right flex items-start gap-3 group">
+              <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition"><i class="fa-solid fa-newspaper"></i></div>
+              <div>
+                <div class="font-bold text-sm text-brand-900">استيعاب المقروء (Reading)</div>
+                <div class="text-xs text-slate-500 mt-0.5">9 قطع قراءة كاملة من جميع الإدارات مع أسئلتها التفاعلية</div>
+              </div>
+            </button>
+            <button onclick="switchTab('orthography')" class="p-4 rounded-xl border border-slate-200 hover:border-purple-500 hover:bg-purple-50/50 transition text-right flex items-start gap-3 group">
+              <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition"><i class="fa-solid fa-pen-nib"></i></div>
+              <div>
+                <div class="font-bold text-sm text-brand-900">الإملاء (Orthography)</div>
+                <div class="text-xs text-slate-500 mt-0.5">اختيار الإملاء الصحيح وإكمال الحروف الناقصة</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Score Distribution Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <h3 class="font-extrabold text-base text-brand-900 mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-clipboard-list text-gold-500"></i> توزيع درجات الاختبار النهائي
+          </h3>
+          <div class="space-y-2.5 text-sm">
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50">
+              <span class="font-semibold">التعبير الموجه (<span class="en-inline">Composition</span>)</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-brand-100 text-brand-800 font-bold text-xs">8 درجات</span>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50">
+              <span class="font-semibold">استيعاب المقروء (<span class="en-inline">Reading</span>)</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-brand-100 text-brand-800 font-bold text-xs">9 درجات</span>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50">
+              <span class="font-semibold">القواعد (<span class="en-inline">Grammar</span>)</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-brand-100 text-brand-800 font-bold text-xs">9 درجات</span>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50">
+              <span class="font-semibold">المفردات (<span class="en-inline">Vocabulary</span>)</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-brand-100 text-brand-800 font-bold text-xs">9 درجات</span>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50">
+              <span class="font-semibold">الإملاء (<span class="en-inline">Orthography</span>)</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-brand-100 text-brand-800 font-bold text-xs">5 درجات</span>
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-xl bg-brand-800 text-white font-extrabold mt-2">
+              <span>المجموع الكلي</span>
+              <span class="text-gold-400">40 درجة</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CENTRAL EXAMS -->
+    <section id="tab-exams" class="tab-content hidden fade-in space-y-6">
+      <!-- List View -->
+      <div id="exams-list-view">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+          <div>
+            <h2 class="text-xl font-extrabold text-brand-900">الاختبارات المركزية حسب الإدارة التعليمية</h2>
+            <p class="text-sm text-slate-500">اختر أي نموذج لخوض اختبار محاكٍ وتصحيحه فوراً (الدرجة من 40)</p>
+          </div>
+        </div>
+        <div id="exams-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Active Exam Runner View -->
+      <div id="exam-runner-view" class="hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center gap-3">
+            <button onclick="closeExamRunner()" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition">
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <div>
+              <h3 id="runner-title" class="font-extrabold text-brand-900 text-lg">اختبار الإدارة</h3>
+              <p id="runner-subtitle" class="text-xs text-slate-500">الفصل الدراسي الأول 1447هـ</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleAnswerKey()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition flex items-center gap-1.5">
+              <i class="fa-solid fa-eye"></i> نموذج الإجابة
+            </button>
+            <button onclick="openPrintDialog()" class="px-3.5 py-2.5 rounded-xl bg-brand-800 hover:bg-brand-900 text-white font-bold text-xs transition flex items-center gap-1.5">
+              <i class="fa-solid fa-print"></i> طباعة
+            </button>
+            <button onclick="gradeCurrentExam()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition flex items-center gap-2 shadow-sm">
+              <i class="fa-solid fa-check-double"></i> تصحيح الاختبار
+            </button>
+            <button onclick="resetCurrentExam()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+              إعادة
+            </button>
+          </div>
+        </div>
+
+        <!-- Score Banner (shown after grading) -->
+        <div id="runner-result-banner" class="hidden rounded-2xl p-6 text-white bg-gradient-to-l from-brand-800 to-emerald-700 shadow-md">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-center sm:text-right">
+              <div class="text-sm text-blue-100 mb-1">نتيجة المحاكاة التقديرية</div>
+              <div id="runner-score-message" class="text-2xl font-extrabold">أحسنت! عمل رائع</div>
+              <div id="runner-score-breakdown" class="text-xs text-blue-100 mt-1"></div>
+            </div>
+            <div class="w-24 h-24 rounded-full bg-white/15 border-4 border-gold-400 flex flex-col items-center justify-center shrink-0">
+              <span id="runner-score-value" class="text-2xl font-extrabold text-gold-300">0</span>
+              <span class="text-[11px] text-white/80">من 40</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="runner-questions-container" class="space-y-6">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GRAMMAR -->
+    <section id="tab-grammar" class="tab-content hidden fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div>
+          <h2 class="text-xl font-extrabold text-brand-900">بنك أسئلة القواعد (<span class="en-inline">Grammar</span>)</h2>
+          <p class="text-sm text-slate-500">اختر الإجابة الصحيحة للحصول على تغذية راجعة فورية مع شرح القاعدة</p>
+        </div>
+        <button onclick="renderGrammarTab()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition self-start sm:self-auto">
+          <i class="fa-solid fa-rotate-right ml-1"></i> إعادة التدريب
+        </button>
+      </div>
+      <div id="grammar-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 4: VOCABULARY -->
+    <section id="tab-vocab" class="tab-content hidden fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div>
+          <h2 class="text-xl font-extrabold text-brand-900">المفردات (<span class="en-inline">Vocabulary</span>) وألعاب التوصيل</h2>
+          <p class="text-sm text-slate-500">اختبر معرفتك بأهم كلمات الاختبارات المركزية</p>
+        </div>
+      </div>
+
+      <!-- Interactive Matching Game -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h3 class="font-extrabold text-base text-brand-900 flex items-center gap-2">
+            <i class="fa-solid fa-puzzle-piece text-gold-500"></i> لعبة توصيل الكلمات بمعانيها
+          </h3>
+          <div class="flex items-center gap-2">
+            <select id="match-set-select" onchange="loadMatchGame(this.value)" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50">
+              <option value="0">المجموعة 1 (جدة)</option>
+              <option value="1">المجموعة 2 (الحدود الشمالية / عسير)</option>
+              <option value="2">المجموعة 3 (القصيم / الشرقية / الأحساء)</option>
+            </select>
+            <button onclick="loadMatchGame(document.getElementById('match-set-select').value)" class="px-3 py-1.5 rounded-xl bg-brand-100 text-brand-800 text-xs font-bold hover:bg-brand-200 transition">
+              إعادة
+            </button>
+          </div>
+        </div>
+        <p class="text-xs text-slate-500 mb-4">انقر على الكلمة من العمود الأيسر ثم انقر على المعنى المناسب لها من العمود الأيمن:</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 en-text" id="match-game-board"></div>
+        <div id="match-game-status" class="mt-4 text-sm font-bold text-emerald-700 hidden text-center p-3 rounded-xl bg-emerald-50 border border-emerald-200"></div>
+      </div>
+
+      <!-- Vocab MCQ -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="font-extrabold text-base text-brand-900 mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-list-check text-emerald-600"></i> أسئلة اختيار من متعدد (المفردات)
+        </h3>
+        <div id="vocab-mcq-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: READING COMPREHENSION -->
+    <section id="tab-reading" class="tab-content hidden fade-in space-y-6">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <h2 class="text-xl font-extrabold text-brand-900 mb-3">قطع استيعاب المقروء (<span class="en-inline">Reading Comprehension</span>)</h2>
+        <div class="flex flex-wrap gap-2" id="reading-selector"></div>
+      </div>
+      <div id="reading-viewer" class="space-y-6"></div>
+    </section>
+
+    <!-- TAB 6: ORTHOGRAPHY -->
+    <section id="tab-orthography" class="tab-content hidden fade-in space-y-6">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-brand-900">الإملاء (<span class="en-inline">Orthography</span>)</h2>
+          <p class="text-sm text-slate-500">اختر التهجئة الصحيحة أو الحرف الناقص لإكمال الكلمة</p>
+        </div>
+        <button onclick="renderOrthographyTab()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition self-start sm:self-auto">
+          <i class="fa-solid fa-rotate-right ml-1"></i> إعادة المحاولة
+        </button>
+      </div>
+      <div id="orthography-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 7: GUIDED COMPOSITION -->
+    <section id="tab-composition" class="tab-content hidden fade-in space-y-6">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <h2 class="text-xl font-extrabold text-brand-900 mb-2">التعبير الموجه (<span class="en-inline">Guided Composition</span>)</h2>
+        <p class="text-sm text-slate-500 mb-4">اختر أحد مواضيع التعبير الواردة في الاختبارات المركزية وتدرب على الكتابة باستخدام الكلمات المساعدة ومعايير التصحيح:</p>
+        <div class="flex flex-wrap gap-2" id="composition-selector"></div>
+      </div>
+      <div id="composition-workspace" class="grid grid-cols-1 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-10">
+    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500 space-y-1">
+      <div class="font-extrabold text-brand-900">إعداد وتصميم: المعلم رضا القطان</div>
+      <div>
+        تم إعداد هذه المنصة التفاعلية بناءً على <strong>تجميعات الاختبارات المركزية لمادة اللغة الإنجليزية - الصف الثالث المتوسط - الفصل الدراسي الأول ١٤٤٧هـ</strong>. نتمنى لكم كل التوفيق والنجاح!
+      </div>
+    </div>
+  </footer>
+
+  <!-- APPLICATION DATA & LOGIC -->
+  <script>
+    // =========================================================================
+    // 1. DATA BANK (Extracted directly from the 59-page PDF)
+    // =========================================================================
+
+    const GRAMMAR_QUESTIONS = [
+      { id: 'g1', source: 'جدة', q: 'My father was born _____ 1975.', options: ['on', 'in', 'at', 'from'], answer: 1, exp: 'نستخدم حرف الجر in مع السنوات والشهور.' },
+      { id: 'g2', source: 'جدة', q: 'Nawal cut _____ while she was peeling potatoes.', options: ['herself', 'himself', 'themselves', 'ourselves'], answer: 0, exp: 'نستخدم الضمير الانعكاسي herself للمفرد المؤنث (Nawal).' },
+      { id: 'g3', source: 'جدة', q: 'I have lived in this city _____ five years.', options: ['from', 'after', 'since', 'for'], answer: 3, exp: 'نستخدم for مع المدة الزمنية (five years).' },
+      { id: 'g4', source: 'جدة', q: '_____ of the ten eggs were fresh so I didn\'t buy them.', options: ['None', 'Much', 'Both', 'Neither'], answer: 0, exp: 'نستخدم None للإشارة إلى لا شيء من مجموعة تزيد عن اثنين (ten eggs).' },
+      { id: 'g5', source: 'جدة', q: 'Look at the sky! It _____ rain soon.', options: ['goes', 'is going', 'is going to', 'go'], answer: 2, exp: 'للتنبؤ بحدث مبني على دليل حالي نستخدم is going to.' },
+      { id: 'g6', source: 'جدة', q: 'Nada studies hard _____ the exam.', options: ['to pass', 'is passing', 'passed', 'passes'], answer: 0, exp: 'نستخدم to + الفعل في المصدر للتعبير عن الغرض (لكي تنجح).' },
+      { id: 'g7', source: 'جدة', q: '_____ has Badr been in Italy?', options: ['How much', 'How many', 'How far', 'How long'], answer: 3, exp: 'نستخدم How long للسؤال عن المدة الزمنية في المضارع التام.' },
+      { id: 'g8', source: 'جدة', q: 'There is _____ milk in the fridge.', options: ['a little', 'many', 'much', 'a few'], answer: 0, exp: 'نستخدم a little مع الأسماء غير المعدودة (milk) في الجملة المثبتة.' },
+      { id: 'g9', source: 'جدة', q: 'The refrigerator is empty. There isn\'t _____ to eat.', options: ['everything', 'anything', 'something', 'nothing'], answer: 1, exp: 'نستخدم anything في الجمل المنفية (isn\'t).' },
+      { id: 'g10', source: 'جدة / تبوك', q: 'When I was a child, I used to _____ basketball in the playground.', options: ['plays', 'played', 'is playing', 'play'], answer: 3, exp: 'بعد used to يأتي الفعل دائماً في المصدر (play).' },
+      { id: 'g11', source: 'جدة', q: 'This room is _____ in the hotel.', options: ['wide', 'wider than', 'the widest', 'as wide as'], answer: 2, exp: 'صيغة التفضيل (Superlative) للصفات القصيرة هي the + صفة + est.' },
+      { id: 'g12', source: 'جدة', q: 'I didn\'t go to school _____ I was sick.', options: ['because', 'so', 'but', 'or'], answer: 0, exp: 'نستخدم because لبيان السبب (لأنني كنت مريضاً).' },
+      { id: 'g13', source: 'جدة', q: 'The window _____ by the boy.', options: ['are broken', 'broke', 'has broken', 'was broken'], answer: 3, exp: 'المبني للمجهول في الماضي للمفرد: was + التصريف الثالث (broken).' },
+      { id: 'g14', source: 'الحدود الشمالية', q: 'I will _____ to Jeddah next week.', options: ['travelling', 'travel', 'travelled', 'travels'], answer: 1, exp: 'بعد will يأتي الفعل في المصدر (travel).' },
+      { id: 'g15', source: 'الحدود الشمالية', q: 'What is the _____ restaurant in the city?', options: ['bad', 'better', 'good', 'best'], answer: 3, exp: 'صيغة التفضيل من good هي the best.' },
+      { id: 'g16', source: 'عسير', q: '_____ are teachers.', options: ['Of them both', 'Them of both', 'Both of them', 'Both them of'], answer: 2, exp: 'التركيب الصحيح هو Both of them.' },
+      { id: 'g17', source: 'عسير', q: 'In Japan, trains are as expensive _____ planes.', options: ['as', 'us', 'so', 'than'], answer: 0, exp: 'للمساواة في المقارنة نستخدم as + صفة + as.' },
+      { id: 'g18', source: 'القصيم', q: 'The telephone _____ by Alexander Graham Bell.', options: ['invented', 'is invented', 'was invent', 'was invented'], answer: 3, exp: 'مبني للمجهول في الماضي: was invented.' },
+      { id: 'g19', source: 'القصيم', q: 'I\'ve lived here _____ 2018.', options: ['for', 'since', 'to', 'by'], answer: 1, exp: 'نستخدم since مع نقطة بداية زمنية محددة (2018).' },
+      { id: 'g20', source: 'تبوك', q: 'Ali didn\'t feel very well, _____ his mother made him some vegetable soup.', options: ['so', 'or', 'because', 'for'], answer: 0, exp: 'نستخدم so لبيان النتيجة (لذلك).' },
+      { id: 'g21', source: 'الباحة', q: 'When does the exam start? Do you know when _____?', options: ['the exam started', 'the exam start', 'the exam starts', 'does the exam'], answer: 2, exp: 'في السؤال غير المباشر نعيد ترتيب الجملة لتصبح فاعل + فعل (the exam starts).' },
+      { id: 'g22', source: 'الشرقية', q: 'My friends _____ for me at the airport now.', options: ['wait', 'waited', 'has waited', 'are waiting'], answer: 3, exp: 'كلمة now تدل على المضارع المستمر (are waiting).' },
+      { id: 'g23', source: 'الأحساء', q: 'Did you _____ Jeddah?', options: ['lived', 'live', 'living', 'loving'], answer: 1, exp: 'في السؤال باستخدام Did يعود الفعل إلى المصدر (live).' },
+      { id: 'g24', source: 'الأحساء', q: 'We _____ friends since first grade.', options: ['has been', 'have been', 'been', 'being'], answer: 1, exp: 'الفاعل We يأخذ have been في المضارع التام.' },
+    ];
+
+    const VOCAB_QUESTIONS = [
+      { id: 'v1', source: 'جدة', q: 'Don\'t _____ this exercise or you will get tired.', options: ['spend', 'overdo', 'hate', 'solve'], answer: 1, exp: 'overdo تعني يبالغ في عمل الشيء.' },
+      { id: 'v2', source: 'جدة', q: 'This _____ needs more salt and pepper.', options: ['recipe', 'oven', 'coffee', 'milk'], answer: 0, exp: 'recipe تعني وصفة طعام.' },
+      { id: 'v3', source: 'جدة', q: 'You must arrive at the airport two hours before _____ time.', options: ['visa', 'luggage', 'customs', 'departure'], answer: 3, exp: 'departure time تعني وقت المغادرة.' },
+      { id: 'v4', source: 'جدة', q: 'Khaled is a _____. He goes to work every day by bus.', options: ['shopper', 'commuter', 'tourist', 'visitor'], answer: 1, exp: 'commuter تعني شخص يتنقل يومياً بين بيته وعمله.' },
+      { id: 'v5', source: 'جدة', q: 'This laptop is small and easy to carry. It\'s _____.', options: ['portable', 'crowded', 'clumsy', 'heavy'], answer: 0, exp: 'portable تعني محمول وسهل النقل.' },
+      { id: 'v6', source: 'جدة', q: 'Ali is an _____ student, known for his creativity.', options: ['ordinary', 'easy', 'early', 'outstanding'], answer: 3, exp: 'outstanding تعني متميز / بارز.' },
+      { id: 'v7', source: 'جدة', q: 'A balanced _____ includes proper sleep and activities.', options: ['chore', 'lifestyle', 'facility', 'league'], answer: 1, exp: 'lifestyle تعني نمط الحياة.' },
+      { id: 'v8', source: 'الحدود الشمالية', q: 'Charity means _____.', options: ['special', 'donation', 'very', 'abroad'], answer: 1, exp: 'Charity / Donation كلاهما يشير للتبرع والأعمال الخيرية.' },
+      { id: 'v9', source: 'الحدود الشمالية', q: 'She never eats meat, she is _____.', options: ['special', 'diet', 'athlete', 'vegetarian'], answer: 3, exp: 'vegetarian تعني نباتي.' },
+      { id: 'v10', source: 'الشرقية', q: 'Ali is online all the time! He\'s an Internet _____.', options: ['fashionable', 'addict', 'stranger', 'exercising'], answer: 1, exp: 'addict تعني مدمن.' },
+      { id: 'v11', source: 'الشرقية', q: 'Is my seat number on my _____?', options: ['traveling', 'boarding pass', 'gate', 'flight'], answer: 1, exp: 'boarding pass هي بطاقة صعود الطائرة.' },
+      { id: 'v12', source: 'الباحة', q: '_____ means gases surrounding earth.', options: ['pizza', 'abroad', 'atmosphere', 'encourage'], answer: 2, exp: 'atmosphere تعني الغلاف الجوي.' },
+      { id: 'v13', source: 'الباحة', q: 'Two times means _____.', options: ['first', 'twice', 'after', 'before'], answer: 1, exp: 'twice تعني مرتين.' },
+      { id: 'v14', source: 'الأحساء', q: 'A _____ is a set of questions to find out opinions.', options: ['technology', 'survey', 'stove', 'flight'], answer: 1, exp: 'survey تعني استبيان / استطلاع رأي.' },
+    ];
+
+    const MATCH_SETS = [
+      {
+        title: 'المجموعة 1 (جدة)',
+        pairs: [
+          { word: 'name tag', def: 'a small label with information' },
+          { word: 'huge', def: 'the opposite of small' },
+          { word: 'definitely', def: 'an expression of strong agreement' },
+          { word: 'suburb', def: 'an area outside the city where people live' }
+        ]
+      },
+      {
+        title: 'المجموعة 2 (الحدود الشمالية / عسير)',
+        pairs: [
+          { word: 'exercise freak', def: 'someone who exercises a lot' },
+          { word: 'infant', def: 'a baby / newborn' },
+          { word: 'wealthy', def: 'rich' },
+          { word: 'big break', def: 'important opportunity' },
+          { word: 'to turn up', def: 'to appear unexpectedly' }
+        ]
+      },
+      {
+        title: 'المجموعة 3 (القصيم / الشرقية / الأحساء)',
+        pairs: [
+          { word: 'donated', def: 'gave to charity' },
+          { word: 'metropolis', def: 'a big city' },
+          { word: 'miniature', def: 'a small model' },
+          { word: 'abroad', def: 'in other countries' },
+          { word: 'cozy', def: 'comfortable' },
+          { word: 'bullet train', def: 'a very fast train' }
+        ]
+      }
+    ];
+
+    const READING_PASSAGES = [
+      {
+        id: 'jeddah-night',
+        region: 'جدة',
+        title: 'Night Workers',
+        text: `While you are asleep at night, many people are busy keeping our community safe and comfortable. Night workers do very important jobs, even though most of us do not see them. Cleaners work at night to take care of offices and shops when everything is quiet, making sure everything looks spotless in the morning. Road workers fix streets during the night, as there is little traffic.
+Many drivers work at night too, delivering food from restaurants and newspapers so that everyone has what they need when they wake up. Long-distance truck drivers travel between cities, carrying essential items and goods. Bakers start work while it is still dark, so we can enjoy fresh bread each morning. Some reporters work at night so we can know the latest stories when the sun rises. Doctors, nurses, and hospital staff take care of patients around the clock. Fires, accidents, and emergencies can happen at any hour, so brave firefighters, police officers, and ambulance workers are always ready.`,
+        questions: [
+          { type: 'mcq', q: 'The passage is mainly about _____.', options: ['night time jobs', 'sleeping well', 'ways of traveling', 'well-known drivers'], answer: 0 },
+          { type: 'mcq', q: 'Road workers repair _____.', options: ['hospitals', 'offices', 'restaurants', 'streets'], answer: 3 },
+          { type: 'mcq', q: 'Some reporters deliver the latest stories before _____.', options: ['midnight', 'dawn', 'sunrise', 'sunset'], answer: 2 },
+          { type: 'mcq', q: 'The opposite of (noisy) from the passage is _____.', options: ['clean', 'quiet', 'happy', 'safe'], answer: 1 },
+          { type: 'tf', q: 'Doctors and hospital staff take care of patients around the clock.', answer: true },
+          { type: 'tf', q: 'Bakers start working in the afternoon.', answer: false },
+          { type: 'tf', q: 'Police officers are always ready.', answer: true }
+        ]
+      },
+      {
+        id: 'north-riyadh',
+        region: 'الحدود الشمالية',
+        title: 'Riyadh & Vision 2030',
+        text: `Riyadh is the capital city of Saudi Arabia and it is one of the largest and most important cities in the Kingdom. Many people prefer to live and work in Riyadh because it provides many job opportunities and modern services. One of the most famous landmarks in Riyadh is the Kingdom Tower, where visitors can see the whole city from the top. The weather in Riyadh is very hot in summer and mild in winter. Many tourists visit Riyadh every year to learn about Saudi culture and history. The government works hard to make Riyadh a safe, clean, and developed city, and it has become a center of development through Vision 2030. Many big projects have been launched in Riyadh to improve the quality of life, such as digital transformation and smart city projects.`,
+        questions: [
+          { type: 'mcq', q: 'Riyadh development is strongly connected to:', options: ['Vision 2050', 'Vision 2030', 'Vision 2025', 'Vision 2010'], answer: 1 },
+          { type: 'mcq', q: 'The government works hard to make Riyadh _____.', options: ['noisy', 'safe', 'dirty', 'bad'], answer: 1 },
+          { type: 'mcq', q: 'Many big projects have been launched to _____ the quality of life.', options: ['improve', 'destroy', 'decrease', 'get down'], answer: 0 },
+          { type: 'mcq', q: '_____ city projects have helped turn Riyadh into a global city.', options: ['Normal', 'Old', 'Smart', 'Traditional'], answer: 2 },
+          { type: 'tf', q: 'Today, Riyadh is an economic and old city.', answer: false },
+          { type: 'tf', q: 'It is one of the largest and most important cities in the Kingdom.', answer: true }
+        ]
+      },
+      {
+        id: 'asir-health',
+        region: 'عسير',
+        title: 'Healthy Habits for Students',
+        text: `Healthy habits are important for students because they help them stay strong and do well in school. Eating nutritious food like fruit, vegetables, and whole grains gives the body energy it needs to stay active. Exercising regularly, even by doing simple activities such as walking or stretching, helps students feel better and reduces stress. Another important habit is getting enough sleep. Students who sleep 8-9 hours each night are usually more alert, can remember information more easily, and perform better in their classes. When students follow healthy habits, they improve both their physical and mental well-being.`,
+        questions: [
+          { type: 'mcq', q: 'The passage mainly talks about:', options: ['fun school activities', 'healthy habits for students', 'different kinds of sports', 'how to study faster'], answer: 1 },
+          { type: 'mcq', q: 'Eating healthy food helps students:', options: ['feel more active', 'sleep less', 'skip school', 'forget information'], answer: 0 },
+          { type: 'mcq', q: 'Simple activities like walking can:', options: ['decrease stress', 'replace all meals', 'increase stress', 'make meal'], answer: 0 },
+          { type: 'tf', q: 'Sleeping enough helps students remember information.', answer: true },
+          { type: 'tf', q: 'Eating fast food like burgers is a healthy habit.', answer: false },
+          { type: 'tf', q: 'Healthy habits help you stay strong.', answer: true }
+        ]
+      },
+      {
+        id: 'qassim-traffic',
+        region: 'القصيم',
+        title: 'Traffic Lights',
+        text: `Traffic lights are very important because they help drivers know when to stop and go. Traffic lights were first introduced in December 1868 in London. They change to three colors: green, yellow, and red. Green means go. Yellow means slow down and get ready to stop. Red means stop. Cars have to wait until it is their turn to go. Traffic lights keep drivers safe on the road. If everyone follows the rules of the road, people can get places quite quickly and safely.`,
+        questions: [
+          { type: 'mcq', q: 'The opposite of (slowly) is _____.', options: ['old', 'badly', 'quickly', 'sadly'], answer: 2 },
+          { type: 'mcq', q: '_____ means slow down and get ready to stop.', options: ['Red light', 'Yellow light', 'Green light', 'Blue light'], answer: 1 },
+          { type: 'tf', q: 'Drivers must know what each color means.', answer: true },
+          { type: 'tf', q: 'Red means go.', answer: false },
+          { type: 'tf', q: 'Traffic lights were first introduced in London in 1868.', answer: true }
+        ]
+      },
+      {
+        id: 'tabuk-football',
+        region: 'تبوك',
+        title: 'History of Football',
+        text: `Forms of football have been played for thousands of years by various civilizations. As far back as 2500 B.C.E., the Chinese played a form of the game called Tsu Chu. The natives of the Pacific Islands played the game using their hands and feet. The Inuits of northern Canada played football on ice. Other Native Americans played on fields that had enough space for 1,000 players at the same time. In Mexico and Central America, people invented the rubber ball. It was not until 1863 in England that the first set of rules was put together to make football the game it is today. Football was spread throughout the world by British sailors and settlers.`,
+        questions: [
+          { type: 'mcq', q: 'People of the Pacific Islands played the game using their _____ and feet.', options: ['heads', 'heels', 'hearts', 'hands'], answer: 3 },
+          { type: 'mcq', q: 'The _____ people invented the rubber ball.', options: ['American', 'Chinese', 'Mexican', 'English'], answer: 2 },
+          { type: 'mcq', q: 'All major innovations of football originated in _____.', options: ['Pacific Islands', 'China', 'England', 'Canada'], answer: 2 },
+          { type: 'tf', q: 'The Inuits of northern Canada played football on grass.', answer: false },
+          { type: 'tf', q: 'The first set of rules was put together in 1863.', answer: true }
+        ]
+      },
+      {
+        id: 'baha-rajhi',
+        region: 'الباحة',
+        title: 'Sheikh Suleiman Al-Rajhi',
+        text: `Sheikh Suleiman bin Abdul-Aziz Al-Rajhi, the world-renowned philanthropist and winner of the 2012 King Faisal International Prize for Services to Islam, established the world's largest Islamic bank. Born in 1920, he spent his youth in Al-Qassim where he and his brother Saleh began their business changing money for pilgrims on their way to Makkah and Madinah. Their business expanded in the 1970s during the oil boom in Saudi Arabia. This bank follows Islamic rules; for example, it does not take or pay interest.`,
+        questions: [
+          { type: 'mcq', q: 'The bank follows _____ rules.', options: ['social', 'cultural', 'Islamic', 'local'], answer: 2 },
+          { type: 'mcq', q: 'Al-Rajhi business _____ in the 1970s.', options: ['expanding', 'expands', 'expansion', 'expanded'], answer: 3 },
+          { type: 'tf', q: 'Sheikh Suleiman Al-Rajhi is a Pakistani businessman.', answer: false },
+          { type: 'tf', q: 'Sheikh Suleiman established the world\'s largest Islamic bank.', answer: true },
+          { type: 'tf', q: 'They began their business changing money for pilgrims.', answer: true }
+        ]
+      },
+      {
+        id: 'east-jeddah',
+        region: 'الشرقية',
+        title: 'Jeddah: Bride of the Red Sea',
+        text: `Jeddah has been recognized as a "global city" for 20 years due to its high quality of life. Since the 1980s, Jeddah has showcased impressive architecture, including King Fahd's Fountain, the tallest in the world. It has many museums, like Bayt Naseef, which has historical exhibits. The historic area of Al-Balad blends traditional houses with modern skyscrapers and has a vibrant marketplace. Jeddah is often referred to as the "Bride of the Red Sea."`,
+        questions: [
+          { type: 'mcq', q: 'Bayt Naseef is _____.', options: ['a market', 'a museum', 'a mosque', 'a city'], answer: 1 },
+          { type: 'mcq', q: 'Jeddah is often called "The _____ of the Red Sea".', options: ['Gateway', 'City', 'Bride', 'Land'], answer: 2 },
+          { type: 'tf', q: 'Jeddah has been recognized as a global city for over 30 years.', answer: false },
+          { type: 'tf', q: 'Jeddah has made ongoing efforts to preserve its heritage.', answer: true }
+        ]
+      },
+      {
+        id: 'jawf-metro',
+        region: 'الجوف',
+        title: 'The Riyadh Metro',
+        text: `The Riyadh Metro is a new and modern train system in the capital city of Saudi Arabia. The length of the metro is 176 kilometers. It has six lines that connect many important places such as schools, hospitals, malls, and business areas. The trains are fast, clean, and safe. The project has a capacity of 3.6 million passengers per day. The metro includes 85 stations. It is an important part of Vision 2030, which aims to make life better, reduce pollution, and reduce heavy traffic on the roads.`,
+        questions: [
+          { type: 'mcq', q: 'The metro has _____ lines.', options: ['four', 'six', 'eight', 'ten'], answer: 1 },
+          { type: 'mcq', q: 'The metro helps reduce _____ on the roads.', options: ['traffic', 'shops', 'schools', 'malls'], answer: 0 },
+          { type: 'mcq', q: 'The project has a capacity of _____ million passengers a day.', options: ['2.5', '3.6', '4.7', '6.3'], answer: 1 },
+          { type: 'tf', q: 'The length of the metro is 196 kilometers.', answer: false },
+          { type: 'tf', q: 'The metro includes 85 stations.', answer: true }
+        ]
+      },
+      {
+        id: 'ahsa-naser',
+        region: 'الأحساء',
+        title: 'Naser at the Restaurant',
+        text: `Naser is eleven years old. He is in grade five. He went to the restaurant last week. The restaurant was not far from his house, so he walked. At the restaurant, he ate some fresh fish and salad with lemon. The food was delicious. While Naser was eating, he remembered that he had forgotten his money. He ran quickly to the telephone and phoned his brother Ahmed. After an hour, Ahmed came to the restaurant and gave the waiter 100 riyals.`,
+        questions: [
+          { type: 'mcq', q: 'Naser went to the restaurant _____.', options: ['by car', 'on foot', 'by bus', 'by cycle'], answer: 1 },
+          { type: 'mcq', q: 'The food was _____.', options: ['delicious', 'too bad', 'too hot', 'sweet'], answer: 0 },
+          { type: 'mcq', q: 'Naser was in grade _____.', options: ['nine', 'eight', 'three', 'five'], answer: 3 },
+          { type: 'tf', q: 'He ate rice and meat.', answer: false },
+          { type: 'tf', q: 'Ahmed gave the waiter fifty riyals.', answer: false },
+          { type: 'tf', q: 'The story happened in the past.', answer: true }
+        ]
+      }
+    ];
+
+    const ORTHOGRAPHY_QUESTIONS = [
+      { id: 'o1', source: 'جدة', q: 'When I text on my phone, I use my _____ to type fast.', options: ['thamb', 'thumb', 'thmub', 'thmab'], answer: 1 },
+      { id: 'o2', source: 'جدة', q: 'The flight attendant demonstrated _____ rules.', options: ['safty', 'safaty', 'safety', 'safity'], answer: 2 },
+      { id: 'o3', source: 'جدة', q: 'The students made a _____ about healthy food.', options: ['survey', 'survay', 'survy', 'servey'], answer: 0 },
+      { id: 'o4', source: 'جدة', q: 'The smartphone is a useful _____.', options: ['defise', 'device', 'divise', 'defice'], answer: 1 },
+      { id: 'o5', source: 'جدة', q: 'The bus _____ to Makkah is fifty riyals.', options: ['fare', 'vere', 'fyre', 'feir'], answer: 0 },
+      { id: 'o6', source: 'جدة', q: 'The sofa is _____.', options: ['kosy', 'cozy', 'cozi', 'cuzi'], answer: 1 },
+      { id: 'o7', source: 'الحدود الشمالية', q: 'Choose the correct spelling:', options: ['jim', 'gym', 'gam', 'jam'], answer: 1 },
+      { id: 'o8', source: 'الحدود الشمالية', q: 'Choose the correct spelling:', options: ['pruntier', 'priinter', 'printer', 'prenter'], answer: 2 },
+      { id: 'o9', source: 'الحدود الشمالية', q: 'Choose the correct spelling:', options: ['turain', 'train', 'frain', 'prain'], answer: 1 },
+      { id: 'o10', source: 'القصيم', q: 'Choose the correct spelling:', options: ['Congratulashn', 'Conjratulation', 'Congrtalation', 'Congratulation'], answer: 3 },
+      { id: 'o11', source: 'القصيم', q: 'Choose the correct spelling:', options: ['seefood', 'seafood', 'seefod', 'cee food'], answer: 1 },
+      { id: 'o12', source: 'الشرقية', q: 'Choose the correct spelling:', options: ['donashon', 'danatian', 'donation', 'dunatsion'], answer: 2 },
+      { id: 'o13', source: 'الشرقية', q: 'Choose the correct spelling:', options: ['heedach', 'headeck', 'headeck', 'headache'], answer: 3 },
+      { id: 'o14', source: 'جدة (حروف ناقصة)', q: 'b_ggage (Complete the missing letter)', options: ['e', 'a', 'o', 'u'], answer: 1 },
+      { id: 'o15', source: 'جدة (حروف ناقصة)', q: 'vacci_ation (Complete the missing letter)', options: ['m', 'r', 'n', 'l'], answer: 2 },
+      { id: 'o16', source: 'الحدود الشمالية (حروف ناقصة)', q: 'passp_rt (Complete the missing letter)', options: ['a', 'e', 'o', 'u'], answer: 2 },
+    ];
+
+    const COMPOSITION_TOPICS = [
+      {
+        id: 'c1', region: 'جدة', title: 'Studying Abroad',
+        prompt: 'Imagine you are studying in another country. Write about your experience describing your feelings and your plans while you are there.',
+        words: ['education', 'impressions', 'differences', 'weather', 'food', 'university', 'campus', 'classmates', 'achievements', 'hangout'],
+        minWords: 60
+      },
+      {
+        id: 'c2', region: 'الحدود الشمالية', title: 'Activities & Daily Habits',
+        prompt: 'Write about your activities. How often and how long do you do them? Which are important and which are habits?',
+        words: ['usually', 'always', 'everyday', 'habits', 'enjoy', 'play football', 'hang out'],
+        minWords: 60
+      },
+      {
+        id: 'c3', region: 'عسير', title: 'A Day in My School',
+        prompt: 'Write a paragraph, no less than 60 words, about "A Day in My School" (when it starts, subjects, teachers, break, why you like it).',
+        words: ['start', 'subjects', 'teachers', 'friends', 'break', 'favorite', 'school day'],
+        minWords: 60
+      },
+      {
+        id: 'c4', region: 'القصيم', title: 'My Favorite Recipe',
+        prompt: 'Talk about your favorite recipe. What is it? Why? Can you make it? What are the ingredients?',
+        words: ['favorite', 'recipe', 'delicious', 'ingredients', 'eggs', 'salt', 'pepper', 'traditional'],
+        minWords: 50
+      },
+      {
+        id: 'c5', region: 'تبوك / الجوف', title: 'Lifestyle and Daily Habits',
+        prompt: 'Write about your "Lifestyle and Daily Habits" with no less than 60 words.',
+        words: ['wake up', 'brush my teeth', 'have breakfast', 'go to school', 'do homework', 'play', 'watch TV', 'sleep'],
+        minWords: 60
+      },
+      {
+        id: 'c6', region: 'المنطقة الشرقية', title: 'My Life Story',
+        prompt: 'Write your own life story including the most important events in your life.',
+        words: ['born', 'as a child', 'family support', 'school and education', 'achievements'],
+        minWords: 80
+      }
+    ];
+
+    const CENTRAL_EXAMS = [
+      { id: 'jeddah', region: 'إدارة تعليم جدة', badge: 'نموذج كامل', readingId: 'jeddah-night', grammarIds: ['g1','g2','g3','g4','g5','g6'], vocabIds: ['v1','v2','v3','v4'], orthoIds: ['o1','o2','o3','o4'] },
+      { id: 'north', region: 'الحدود الشمالية', badge: 'نموذج كامل', readingId: 'north-riyadh', grammarIds: ['g14','g15','g2','g3','g7','g8'], vocabIds: ['v8','v9','v5','v6'], orthoIds: ['o7','o8','o9','o16'] },
+      { id: 'asir', region: 'منطقة عسير', badge: 'نموذج كامل', readingId: 'asir-health', grammarIds: ['g16','g17','g10','g11','g12','g13'], vocabIds: ['v7','v1','v2','v3'], orthoIds: ['o14','o15','o1','o2'] },
+      { id: 'qassim', region: 'منطقة القصيم', badge: 'نموذج كامل', readingId: 'qassim-traffic', grammarIds: ['g18','g19','g4','g5','g6','g9'], vocabIds: ['v4','v5','v6','v7'], orthoIds: ['o10','o11','o3','o4'] },
+      { id: 'tabuk', region: 'منطقة تبوك', badge: 'نموذج كامل', readingId: 'tabuk-football', grammarIds: ['g20','g10','g11','g12','g14','g15'], vocabIds: ['v8','v9','v10','v11'], orthoIds: ['o5','o6','o7','o8'] },
+      { id: 'baha', region: 'منطقة الباحة', badge: 'نموذج كامل', readingId: 'baha-rajhi', grammarIds: ['g21','g16','g17','g18','g19','g20'], vocabIds: ['v12','v13','v1','v2'], orthoIds: ['o9','o10','o11','o12'] },
+      { id: 'east', region: 'المنطقة الشرقية', badge: 'نموذج كامل', readingId: 'east-jeddah', grammarIds: ['g22','g1','g2','g3','g4','g5'], vocabIds: ['v10','v11','v12','v13'], orthoIds: ['o12','o13','o14','o15'] },
+      { id: 'jawf', region: 'منطقة الجوف', badge: 'نموذج كامل', readingId: 'jawf-metro', grammarIds: ['g23','g24','g6','g7','g8','g9'], vocabIds: ['v3','v4','v5','v6'], orthoIds: ['o1','o3','o5','o7'] },
+      { id: 'ahsa', region: 'إدارة تعليم الأحساء', badge: 'نموذج كامل', readingId: 'ahsa-naser', grammarIds: ['g23','g24','g13','g14','g15','g16'], vocabIds: ['v14','v7','v8','v9'], orthoIds: ['o2','o4','o6','o16'] },
+    ];
+
+    // =========================================================================
+    // 2. STATE & STORAGE
+    // =========================================================================
+    let appState = JSON.parse(localStorage.getItem('eng3m_state') || '{}');
+    if (!appState.completedExams) appState.completedExams = {};
+    if (!appState.answeredCount) appState.answeredCount = 0;
+
+    let currentExamId = null;
+    let selectedMatchWord = null;
+    let matchedCount = 0;
+    let showAnswerKey = false;
+
+    function toggleAnswerKey() {
+      showAnswerKey = !showAnswerKey;
+      const btn = document.getElementById('toggle-key-btn');
+      if (btn) {
+        btn.innerHTML = showAnswerKey
+          ? '<i class="fa-solid fa-eye-slash text-gold-400"></i> <span>إخفاء نموذج الإجابة</span>'
+          : '<i class="fa-solid fa-eye text-gold-400"></i> <span>إظهار نموذج الإجابة</span>';
+      }
+      document.querySelectorAll('.answer-key-badge').forEach(el => {
+        el.classList.toggle('hidden-key', !showAnswerKey);
+        el.classList.toggle('hidden', !showAnswerKey);
+      });
+      showToast(showAnswerKey ? 'تم إظهار نموذج الإجابة' : 'تم إخفاء نموذج الإجابة (ورقة اختبار فارغة)', 'info');
+    }
+
+    function openPrintDialog() {
+      const activeTab = document.querySelector('.nav-btn.tab-active');
+      const sectionName = activeTab ? activeTab.textContent.trim() : 'الاختبارات المركزية';
+      const printTitle = document.getElementById('print-section-title');
+      if (printTitle) printTitle.textContent = `القسم: ${sectionName}`;
+
+      const scoreEl = document.getElementById('runner-score-value');
+      const printScore = document.getElementById('print-score-line');
+      if (printScore && scoreEl && !document.getElementById('runner-result-banner').classList.contains('hidden')) {
+        printScore.textContent = `الدرجة: ${scoreEl.textContent} / 40`;
+      } else if (printScore) {
+        printScore.textContent = 'الدرجة: _____ / 40';
+      }
+
+      window.print();
+    }
+
+    function saveState() {
+      localStorage.setItem('eng3m_state', JSON.stringify(appState));
+      updateDashboardStats();
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'success' ? 'bg-emerald-600 text-white' : type === 'error' ? 'bg-red-600 text-white' : 'bg-brand-800 text-white';
+      el.className = `${colors} px-4 py-3 rounded-xl shadow-lg text-sm font-bold flex items-center gap-2 pointer-events-auto fade-in`;
+      el.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : 'fa-circle-info'}"></i> <span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 2800);
+    }
+
+    function resetAllProgress() {
+      appState = { completedExams: {}, answeredCount: 0 };
+      saveState();
+      renderExamsGrid();
+      showToast('تم تصفير التقدم بنجاح', 'info');
+    }
+
+    function updateDashboardStats() {
+      const completed = Object.keys(appState.completedExams).length;
+      const scores = Object.values(appState.completedExams);
+      const best = scores.length ? Math.max(...scores) : 0;
+      const pct = Math.round((completed / CENTRAL_EXAMS.length) * 100);
+
+      document.getElementById('stat-completed-exams').textContent = completed;
+      document.getElementById('stat-progress-text').textContent = `التقدم العام ${pct}%`;
+      document.getElementById('stat-best-score').textContent = best;
+      document.getElementById('stat-answered-count').textContent = appState.answeredCount;
+    }
+
+    // =========================================================================
+    // 3. TAB NAVIGATION
+    // =========================================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.add('tab-active');
+          btn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+        } else {
+          btn.classList.remove('tab-active');
+          btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+        }
+      });
+      const printTitle = document.getElementById('print-section-title');
+      const activeBtn = document.querySelector(`.nav-btn[data-tab="${tabId}"]`);
+      if (printTitle && activeBtn) printTitle.textContent = `القسم: ${activeBtn.textContent.trim()}`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 4. REUSABLE MCQ CARD RENDERER
+    // =========================================================================
+    function createMCQCard(item, idx, prefix) {
+      const cardId = `${prefix}-${item.id}`;
+      const correctLetter = String.fromCharCode(65 + item.answer);
+      const optionsHtml = item.options.map((opt, i) => `
+        <button onclick="checkMCQ('${cardId}', ${i}, ${item.answer}, '${(item.exp || '').replace(/'/g, "\\'")}')"
+          data-opt="${i}"
+          class="mcq-opt w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-brand-400 hover:bg-brand-50/40 text-sm font-medium transition flex items-center gap-2 en-text">
+          <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center shrink-0">${String.fromCharCode(65 + i)}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+
+      return `
+        <div id="${cardId}" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-lg">#${idx + 1}</span>
+              <div class="flex items-center gap-1.5">
+                <span class="answer-key-badge ${showAnswerKey ? '' : 'hidden hidden-key'} text-[11px] font-extrabold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-md en-inline">Key: ${correctLetter}</span>
+                ${item.source ? `<span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">${item.source}</span>` : ''}
+              </div>
+            </div>
+            <p class="en-text font-semibold text-slate-800 text-sm sm:text-base mb-3">${item.q}</p>
+            <div class="space-y-2">${optionsHtml}</div>
+          </div>
+          <div class="feedback hidden mt-2 p-3 rounded-xl text-xs font-bold"></div>
+        </div>
+      `;
+    }
+
+    function checkMCQ(cardId, selectedIdx, correctIdx, exp) {
+      const card = document.getElementById(cardId);
+      if (card.dataset.answered === 'true') return;
+      card.dataset.answered = 'true';
+
+      const buttons = card.querySelectorAll('.mcq-opt');
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === correctIdx) {
+          btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-800');
+          btn.querySelector('span').classList.add('bg-emerald-600', 'text-white');
+        } else if (i === selectedIdx && i !== correctIdx) {
+          btn.classList.add('border-red-400', 'bg-red-50', 'text-red-800');
+          btn.querySelector('span').classList.add('bg-red-500', 'text-white');
+        }
+      });
+
+      const fb = card.querySelector('.feedback');
+      fb.classList.remove('hidden');
+      if (selectedIdx === correctIdx) {
+        fb.className = 'feedback mt-2 p-3 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200';
+        fb.innerHTML = `<i class="fa-solid fa-circle-check ml-1"></i> إجابة صحيحة! ${exp ? `<div class="mt-1 font-normal text-emerald-700">${exp}</div>` : ''}`;
+      } else {
+        fb.className = 'feedback mt-2 p-3 rounded-xl text-xs font-bold bg-red-50 text-red-800 border border-red-200';
+        fb.innerHTML = `<i class="fa-solid fa-circle-xmark ml-1"></i> إجابة خاطئة. ${exp ? `<div class="mt-1 font-normal text-red-700">${exp}</div>` : ''}`;
+      }
+
+      appState.answeredCount++;
+      saveState();
+    }
+
+    // =========================================================================
+    // 5. RENDER INDIVIDUAL TABS
+    // =========================================================================
+    function renderGrammarTab() {
+      const container = document.getElementById('grammar-container');
+      container.innerHTML = GRAMMAR_QUESTIONS.map((q, i) => createMCQCard(q, i, 'gram')).join('');
+    }
+
+    function renderVocabTab() {
+      loadMatchGame(0);
+      const container = document.getElementById('vocab-mcq-container');
+      container.innerHTML = VOCAB_QUESTIONS.map((q, i) => createMCQCard(q, i, 'voc')).join('');
+    }
+
+    function loadMatchGame(setIdx) {
+      const set = MATCH_SETS[setIdx];
+      selectedMatchWord = null;
+      matchedCount = 0;
+      const status = document.getElementById('match-game-status');
+      status.classList.add('hidden');
+
+      const words = [...set.pairs];
+      const defs = [...set.pairs].sort(() => Math.random() - 0.5);
+
+      const board = document.getElementById('match-game-board');
+      board.innerHTML = `
+        <div class="space-y-2" id="match-words-col">
+          <div class="text-xs font-bold text-slate-400 uppercase mb-1">Words</div>
+          ${words.map(p => `
+            <button onclick="selectMatchWord(this, '${p.word}')" class="match-word-btn w-full p-3 rounded-xl border-2 border-slate-200 bg-slate-50 hover:border-brand-400 font-bold text-sm text-brand-900 text-left transition">
+              ${p.word}
+            </button>
+          `).join('')}
+        </div>
+        <div class="space-y-2" id="match-defs-col">
+          <div class="text-xs font-bold text-slate-400 uppercase mb-1">Meanings</div>
+          ${defs.map(p => `
+            <button onclick="selectMatchDef(this, '${p.word}', ${set.pairs.length})" class="match-def-btn w-full p-3 rounded-xl border-2 border-slate-200 bg-white hover:border-gold-400 text-sm text-slate-700 text-left transition">
+              ${p.def}
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function selectMatchWord(btn, word) {
+      document.querySelectorAll('.match-word-btn').forEach(b => b.classList.remove('match-selected'));
+      btn.classList.add('match-selected');
+      selectedMatchWord = { btn, word };
+    }
+
+    function selectMatchDef(btn, matchWord, total) {
+      if (!selectedMatchWord) {
+        showToast('اختر كلمة من العمود الأيسر أولاً', 'info');
+        return;
+      }
+      if (selectedMatchWord.word === matchWord) {
+        selectedMatchWord.btn.classList.remove('match-selected');
+        selectedMatchWord.btn.classList.add('match-correct');
+        btn.classList.add('match-correct');
+        selectedMatchWord = null;
+        matchedCount++;
+        appState.answeredCount++;
+        saveState();
+        if (matchedCount === total) {
+          const status = document.getElementById('match-game-status');
+          status.textContent = 'ممتاز! لقد قمت بتوصيل جميع الكلمات بشكل صحيح!';
+          status.classList.remove('hidden');
+          showToast('أحسنت! أكملت لعبة التوصيل بنجاح');
+        }
+      } else {
+        btn.classList.add('match-wrong');
+        setTimeout(() => btn.classList.remove('match-wrong'), 400);
+      }
+    }
+
+    function renderReadingTab() {
+      const sel = document.getElementById('reading-selector');
+      sel.innerHTML = READING_PASSAGES.map((p, i) => `
+        <button onclick="showReadingPassage('${p.id}')" class="reading-sel-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition ${i === 0 ? 'bg-brand-800 text-white border-brand-800' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}" data-id="${p.id}">
+          ${p.region}: <span class="en-inline">${p.title}</span>
+        </button>
+      `).join('');
+      showReadingPassage(READING_PASSAGES[0].id);
+    }
+
+    function showReadingPassage(id) {
+      const p = READING_PASSAGES.find(x => x.id === id);
+      document.querySelectorAll('.reading-sel-btn').forEach(b => {
+        if (b.dataset.id === id) {
+          b.className = 'reading-sel-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-brand-800 text-white border-brand-800';
+        } else {
+          b.className = 'reading-sel-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+        }
+      });
+
+      const viewer = document.getElementById('reading-viewer');
+      const qsHtml = p.questions.map((q, i) => {
+        if (q.type === 'mcq') {
+          return createMCQCard({ id: `${p.id}-${i}`, q: q.q, options: q.options, answer: q.answer, source: 'اختيار من متعدد' }, i, 'rd');
+        } else {
+          return createMCQCard({ id: `${p.id}-${i}`, q: `${q.q} (True / False)`, options: ['True (T)', 'False (F)'], answer: q.answer ? 0 : 1, source: 'صح / خطأ' }, i, 'rd');
+        }
+      }).join('');
+
+      viewer.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="text-lg font-extrabold text-brand-900 en-text">${p.title}</h3>
+            <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold">${p.region}</span>
+          </div>
+          <p class="en-text text-slate-700 leading-8 text-sm sm:text-base bg-slate-50 p-5 rounded-xl border border-slate-200 whitespace-pre-line">${p.text}</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${qsHtml}</div>
+      `;
+    }
+
+    function renderOrthographyTab() {
+      const container = document.getElementById('orthography-container');
+      container.innerHTML = ORTHOGRAPHY_QUESTIONS.map((q, i) => createMCQCard(q, i, 'ort')).join('');
+    }
+
+    function renderCompositionTab() {
+      const sel = document.getElementById('composition-selector');
+      sel.innerHTML = COMPOSITION_TOPICS.map((c, i) => `
+        <button onclick="showCompositionTopic('${c.id}')" class="comp-sel-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition ${i === 0 ? 'bg-brand-800 text-white border-brand-800' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}" data-id="${c.id}">
+          ${c.region}: <span class="en-inline">${c.title}</span>
+        </button>
+      `).join('');
+      showCompositionTopic(COMPOSITION_TOPICS[0].id);
+    }
+
+    function showCompositionTopic(id) {
+      const c = COMPOSITION_TOPICS.find(x => x.id === id);
+      document.querySelectorAll('.comp-sel-btn').forEach(b => {
+        if (b.dataset.id === id) {
+          b.className = 'comp-sel-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-brand-800 text-white border-brand-800';
+        } else {
+          b.className = 'comp-sel-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+        }
+      });
+
+      const ws = document.getElementById('composition-workspace');
+      ws.innerHTML = `
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-lg font-extrabold text-brand-900 en-text">${c.title}</h3>
+            <span class="px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold">${c.region}</span>
+          </div>
+          <p class="en-text text-sm text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200">${c.prompt}</p>
+          <div>
+            <div class="text-xs font-bold text-slate-500 mb-2">الكلمات المساعدة (<span class="en-inline">Guide Words</span>):</div>
+            <div class="flex flex-wrap gap-1.5 en-text">
+              ${c.words.map(w => `<span class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">${w}</span>`).join('')}
+            </div>
+          </div>
+          <div>
+            <textarea id="comp-textarea" oninput="updateWordCount(${c.minWords})" rows="7" placeholder="Start writing your paragraph here in English..." class="en-text w-full p-4 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm leading-relaxed"></textarea>
+            <div class="flex items-center justify-between mt-2 text-xs">
+              <span id="word-count-badge" class="font-bold text-slate-600">عدد الكلمات: 0 / ${c.minWords}</span>
+              <button onclick="document.getElementById('comp-textarea').value=''; updateWordCount(${c.minWords});" class="text-red-600 hover:underline font-bold">مسح النص</button>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <h4 class="font-extrabold text-brand-900 text-sm flex items-center gap-2"><i class="fa-solid fa-list-check text-emerald-600"></i> معايير التصحيح (8 درجات)</h4>
+          <div class="space-y-3 text-xs">
+            <label class="flex items-start gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+              <input type="checkbox" class="mt-0.5 accent-emerald-600">
+              <div><div class="font-bold text-slate-800">الأفكار (Ideas) — 3-4 درجات</div><div class="text-slate-500">تغطية الموضوع واستخدام الكلمات المساعدة بشكل واضح.</div></div>
+            </label>
+            <label class="flex items-start gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+              <input type="checkbox" class="mt-0.5 accent-emerald-600">
+              <div><div class="font-bold text-slate-800">ترابط الجمل والقواعد (Structure) — 2-3 درجات</div><div class="text-slate-500">سلامة الأزمنة وبناء الجمل الإنجليزية.</div></div>
+            </label>
+            <label class="flex items-start gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+              <input type="checkbox" class="mt-0.5 accent-emerald-600">
+              <div><div class="font-bold text-slate-800">الإملاء (Spelling) — 1 درجة</div><div class="text-slate-500">خلو الفقرة من الأخطاء الإملائية.</div></div>
+            </label>
+            <label class="flex items-start gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+              <input type="checkbox" class="mt-0.5 accent-emerald-600">
+              <div><div class="font-bold text-slate-800">علامات الترقيم (Punctuation) — 1 درجة</div><div class="text-slate-500">بدء الجمل بحرف كبير وإنهاؤها بنقطة.</div></div>
+            </label>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateWordCount(minWords) {
+      const text = document.getElementById('comp-textarea').value.trim();
+      const count = text ? text.split(/\s+/).length : 0;
+      const badge = document.getElementById('word-count-badge');
+      badge.textContent = `عدد الكلمات: ${count} / ${minWords}`;
+      badge.className = count >= minWords ? 'font-bold text-emerald-700' : 'font-bold text-slate-600';
+    }
+
+    // =========================================================================
+    // 6. CENTRAL EXAMS RUNNER (Scored out of 40)
+    // =========================================================================
+    function renderExamsGrid() {
+      const grid = document.getElementById('exams-grid');
+      grid.innerHTML = CENTRAL_EXAMS.map(ex => {
+        const score = appState.completedExams[ex.id];
+        const done = score !== undefined;
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md hover:border-brand-400 transition flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 text-xs font-bold">${ex.badge}</span>
+                ${done ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-extrabold"><i class="fa-solid fa-check ml-1"></i> ${score}/40</span>` : `<span class="text-xs text-slate-400 font-semibold">40 درجة</span>`}
+              </div>
+              <h3 class="text-lg font-extrabold text-brand-900">${ex.region}</h3>
+              <p class="text-xs text-slate-500 mt-1">يشمل: القراءة، القواعد، المفردات، الإملاء</p>
+            </div>
+            <button onclick="openExam('${ex.id}')" class="w-full py-2.5 rounded-xl ${done ? 'bg-slate-100 hover:bg-slate-200 text-brand-900' : 'bg-brand-800 hover:bg-brand-900 text-white'} font-bold text-sm transition flex items-center justify-center gap-2">
+              <i class="fa-solid ${done ? 'fa-rotate-right' : 'fa-play'}"></i>
+              ${done ? 'إعادة الاختبار' : 'بدء الاختبار'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openExam(examId) {
+      currentExamId = examId;
+      const ex = CENTRAL_EXAMS.find(x => x.id === examId);
+      const reading = READING_PASSAGES.find(r => r.id === ex.readingId);
+      const grammars = ex.grammarIds.map(id => GRAMMAR_QUESTIONS.find(g => g.id === id)).filter(Boolean);
+      const vocabs = ex.vocabIds.map(id => VOCAB_QUESTIONS.find(v => v.id === id)).filter(Boolean);
+      const orthos = ex.orthoIds.map(id => ORTHOGRAPHY_QUESTIONS.find(o => o.id === id)).filter(Boolean);
+
+      document.getElementById('exams-list-view').classList.add('hidden');
+      document.getElementById('exam-runner-view').classList.remove('hidden');
+      document.getElementById('runner-result-banner').classList.add('hidden');
+      document.getElementById('runner-title').textContent = `اختبار ${ex.region}`;
+      document.getElementById('runner-subtitle').textContent = `الدرجة النهائية تُحتسب من 40 (يُمنح الطالب 8 درجات تقديرية للتعبير الموجه)`;
+
+      const renderExamQ = (q, idx, name) => `
+        <div class="exam-q p-4 rounded-xl border border-slate-200 bg-slate-50/50" data-correct="${q.answer}" data-name="${name}">
+          <p class="en-text font-semibold text-sm text-slate-800 mb-3">${idx + 1}. ${q.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 en-text">
+            ${q.options.map((opt, i) => `
+              <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 bg-white cursor-pointer hover:border-brand-400 text-sm transition">
+                <input type="radio" name="${name}" value="${i}" class="accent-brand-700">
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div class="exam-q-fb hidden mt-2 text-xs font-bold"></div>
+        </div>
+      `;
+
+      document.getElementById('runner-questions-container').innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <h4 class="font-extrabold text-brand-900 border-b pb-2 flex justify-between"><span>1. استيعاب المقروء (Reading Comprehension)</span><span class="text-xs text-brand-700">9 درجات</span></h4>
+          <p class="en-text text-sm leading-7 bg-slate-50 p-4 rounded-xl border border-slate-200">${reading.text}</p>
+          <div class="space-y-3">
+            ${reading.questions.slice(0, 4).map((q, i) => renderExamQ({ q: q.q, options: q.type === 'mcq' ? q.options : ['True', 'False'], answer: q.type === 'mcq' ? q.answer : (q.answer ? 0 : 1) }, i, `ex-rd-${i}`)).join('')}
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <h4 class="font-extrabold text-brand-900 border-b pb-2 flex justify-between"><span>2. القواعد اللغوية (Grammar)</span><span class="text-xs text-brand-700">9 درجات</span></h4>
+          <div class="space-y-3">${grammars.map((q, i) => renderExamQ(q, i, `ex-gr-${i}`)).join('')}</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <h4 class="font-extrabold text-brand-900 border-b pb-2 flex justify-between"><span>3. المفردات (Vocabulary)</span><span class="text-xs text-brand-700">9 درجات</span></h4>
+          <div class="space-y-3">${vocabs.map((q, i) => renderExamQ(q, i, `ex-vc-${i}`)).join('')}</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <h4 class="font-extrabold text-brand-900 border-b pb-2 flex justify-between"><span>4. الإملاء (Orthography)</span><span class="text-xs text-brand-700">5 درجات</span></h4>
+          <div class="space-y-3">${orthos.map((q, i) => renderExamQ(q, i, `ex-or-${i}`)).join('')}</div>
+        </div>
+      `;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeExamRunner() {
+      document.getElementById('exam-runner-view').classList.add('hidden');
+      document.getElementById('exams-list-view').classList.remove('hidden');
+      renderExamsGrid();
+    }
+
+    function resetCurrentExam() {
+      if (currentExamId) openExam(currentExamId);
+    }
+
+    function gradeCurrentExam() {
+      const qs = document.querySelectorAll('#runner-questions-container .exam-q');
+      let correct = 0;
+      let total = qs.length;
+
+      qs.forEach(qEl => {
+        const correctIdx = parseInt(qEl.dataset.correct, 10);
+        const name = qEl.dataset.name;
+        const checked = qEl.querySelector(`input[name="${name}"]:checked`);
+        const fb = qEl.querySelector('.exam-q-fb');
+        fb.classList.remove('hidden');
+
+        if (checked && parseInt(checked.value, 10) === correctIdx) {
+          correct++;
+          qEl.classList.add('border-emerald-400', 'bg-emerald-50/40');
+          fb.className = 'exam-q-fb mt-2 text-xs font-bold text-emerald-700';
+          fb.innerHTML = '<i class="fa-solid fa-check ml-1"></i> إجابة صحيحة';
+        } else {
+          qEl.classList.add('border-red-300', 'bg-red-50/40');
+          fb.className = 'exam-q-fb mt-2 text-xs font-bold text-red-700';
+          fb.innerHTML = `<i class="fa-solid fa-xmark ml-1"></i> إجابة خاطئة — الإجابة الصحيحة هي الخيار رقم (${correctIdx + 1})`;
+        }
+      });
+
+      // Objective sections = 32 marks + 8 marks composition estimate
+      const objectiveScore = Math.round((correct / total) * 32);
+      const finalScore = objectiveScore + 8;
+
+      appState.completedExams[currentExamId] = Math.max(appState.completedExams[currentExamId] || 0, finalScore);
+      appState.answeredCount += total;
+      saveState();
+
+      document.getElementById('runner-score-value').textContent = finalScore;
+      document.getElementById('runner-score-breakdown').textContent = `أجبت بشكل صحيح على ${correct} من ${total} سؤال موضوعي (${objectiveScore}/32) + 8 درجات تقديرية للتعبير.`;
+      document.getElementById('runner-score-message').textContent = finalScore >= 35 ? 'ممتاز جداً! مستوى مشرّف' : finalScore >= 28 ? 'جيد جداً! استمر في المراجعة' : 'حاول مرة أخرى لتحقيق درجة أعلى!';
+      document.getElementById('runner-result-banner').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`تم تصحيح الاختبار! نتيجتك: ${finalScore} من 40`);
+    }
+
+    // =========================================================================
+    // 7. INIT
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateDashboardStats();
+      renderExamsGrid();
+      renderGrammarTab();
+      renderVocabTab();
+      renderReadingTab();
+      renderOrthographyTab();
+      renderCompositionTab();
+    });
+  </script>
+</body>
+</html>

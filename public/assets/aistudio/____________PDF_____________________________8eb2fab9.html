@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مراجعة الاختبارات المركزية - علوم ثالث متوسط (ف1 - 1447هـ) | إعداد معلم العلوم رضا القطان</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        moe: {
+                            50: '#eefaf8',
+                            100: '#d4f2ed',
+                            200: '#aae5db',
+                            300: '#74d1c4',
+                            400: '#42b5a7',
+                            500: '#1f988b',
+                            600: '#147a71',
+                            700: '#12615c',
+                            800: '#0d4a46',
+                            900: '#093532',
+                        },
+                        gold: {
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            400: '#f5b942',
+                            500: '#d99a26',
+                            600: '#b77d18',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f3f7f6;
+        }
+        /* تأثير قلب بطاقات تصويب الخطأ */
+        .flip-card {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        /* إخفاء شريط التمرير للتبويبات في الجوال */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* حركة ظهور سلسة */
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* تنسيق الطباعة الاحترافي (A4 / حفظ PDF) */
+        #printSheet { display: none; }
+
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 12mm;
+            }
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                font-size: 11pt;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            header, nav, main, footer, #printModal, .no-print {
+                display: none !important;
+            }
+            #printSheet {
+                display: block !important;
+                width: 100%;
+            }
+            .print-page-break {
+                page-break-before: always;
+                break-before: page;
+            }
+            .print-avoid-break {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            table {
+                border-collapse: collapse;
+                width: 100%;
+            }
+            th, td {
+                border: 1px solid #cbd5e1;
+                padding: 6px 8px;
+                text-align: right;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- ================= HEADER ================= -->
+    <header class="bg-gradient-to-l from-moe-900 via-moe-800 to-teal-700 text-white shadow-xl sticky top-0 z-50 border-b-4 border-gold-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-2">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex items-start sm:items-center gap-3.5">
+                    <div class="w-13 h-13 sm:w-14 sm:h-14 p-3 rounded-2xl bg-white/10 backdrop-blur flex items-center justify-center border border-gold-200/40 shrink-0 shadow-inner">
+                        <i class="fa-solid fa-flask-vial text-2xl sm:text-3xl text-gold-200"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-extrabold text-xl sm:text-2xl leading-tight tracking-tight">
+                            مراجعة الاختبارات المركزية - علوم ثالث متوسط (ف1 - 1447هـ)
+                        </h1>
+                        <!-- شارة إعداد المعلم البارزة -->
+                        <div class="mt-2 flex flex-wrap items-center gap-2">
+                            <span class="inline-flex items-center gap-2 bg-gradient-to-l from-gold-400 to-amber-300 text-moe-900 font-extrabold text-xs sm:text-sm px-3.5 py-1 rounded-full shadow-md border border-white/60">
+                                <i class="fa-solid fa-chalkboard-user text-moe-800"></i>
+                                إعداد معلم العلوم رضا القطان
+                            </span>
+                            <span class="text-xs text-emerald-100/90 hidden sm:inline">
+                                • نماذج: جدة، تبوك، الشرقية، الأحساء، حائل
+                            </span>
+                <!-- Header Live Score & PDF Print Button -->
+                <div class="flex flex-wrap items-center gap-2 self-start md:self-center">
+                    <div class="bg-white/15 backdrop-blur text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl border border-white/25 flex items-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-trophy text-gold-400"></i>
+                        <span id="headerScoreBadge">النتيجة: 0 / 25</span>
+                    </div>
+                    <button type="button" onclick="openPrintModal()" title="طباعة النموذج بصيغة PDF" aria-label="طباعة النموذج بصيغة PDF" class="bg-gradient-to-l from-gold-400 to-amber-300 hover:from-amber-300 hover:to-gold-400 text-moe-900 text-xs sm:text-sm font-extrabold px-4 py-2 rounded-xl shadow-md border border-white/70 transition flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-file-pdf text-rose-700 text-base"></i>
+                        <span>طباعة / حفظ PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="mt-4 flex gap-2 overflow-x-auto no-scrollbar pb-0.5" aria-label="التبويبات الرئيسية">
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl font-bold text-sm transition-all flex items-center gap-2 bg-white text-moe-900 shadow-sm">
+                    <i class="fa-solid fa-list-check text-moe-600"></i>
+                    1. بنك الأسئلة التفاعلي
+                </button>
+                <button onclick="switchTab('correction')" id="tab-correction" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl font-bold text-sm transition-all flex items-center gap-2 bg-white/10 text-white hover:bg-white/20">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    2. بطاقات تصويب الخطأ
+                </button>
+                <button onclick="switchTab('comparisons')" id="tab-comparisons" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl font-bold text-sm transition-all flex items-center gap-2 bg-white/10 text-white hover:bg-white/20">
+                    <i class="fa-solid fa-table-columns"></i>
+                    3. المقارنات الهامة
+                </button>
+                <button onclick="switchTab('tools')" id="tab-tools" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl font-bold text-sm transition-all flex items-center gap-2 bg-white/10 text-white hover:bg-white/20">
+                    <i class="fa-solid fa-calculator"></i>
+                    4. الأدوات التفاعلية
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow w-full">
+
+        <!-- ================= TAB 1: QUIZ ================= -->
+        <section id="section-quiz" class="fade-in">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 mb-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <!-- Region Filters -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-sm font-bold text-slate-600 ml-1">
+                            <i class="fa-solid fa-filter text-moe-600 ml-1"></i>تصفية حسب الإدارة:
+                        </span>
+                        <button onclick="filterQuiz('الكل')" data-region="الكل" class="filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition bg-moe-700 text-white shadow-sm">
+                            الكل (25)
+                        </button>
+                        <button onclick="filterQuiz('جدة')" data-region="جدة" class="filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-moe-100 hover:text-moe-900">
+                            جدة (9)
+                        </button>
+                        <button onclick="filterQuiz('تبوك')" data-region="تبوك" class="filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-moe-100 hover:text-moe-900">
+                            تبوك (5)
+                        </button>
+                        <button onclick="filterQuiz('الشرقية')" data-region="الشرقية" class="filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-moe-100 hover:text-moe-900">
+                            الشرقية (5)
+                        </button>
+                        <button onclick="filterQuiz('الأحساء وحائل')" data-region="الأحساء وحائل" class="filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-moe-100 hover:text-moe-900">
+                            الأحساء وحائل (6)
+                        </button>
+                    </div>
+
+                    <!-- Score & Reset -->
+                    <div class="flex flex-wrap items-center gap-3 self-start lg:self-center">
+                        <div class="bg-moe-50 border border-moe-200 text-moe-900 px-3.5 py-1.5 rounded-xl text-sm font-bold flex items-center gap-2">
+                            <i class="fa-solid fa-star text-gold-500"></i>
+                            <span>الدرجة: <span id="scoreValue">0</span> من <span id="answeredTotal">25</span></span>
+                        </div>
+                        <button type="button" onclick="openPrintModal('questions')" class="bg-moe-50 hover:bg-moe-100 text-moe-900 border border-moe-200 px-3.5 py-1.5 rounded-xl text-sm font-bold transition flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-print text-moe-700"></i>
+                            طباعة PDF
+                        </button>
+                        <button onclick="resetQuiz()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3.5 py-1.5 rounded-xl text-sm font-bold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            إعادة الاختبار
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="mt-4">
+                    <div class="flex justify-between text-xs text-slate-500 mb-1.5 font-bold">
+                        <span id="progressText">تمت الإجابة على 0 من 25 سؤال</span>
+                        <span id="accuracyText" class="text-moe-700">نسبة الإتقان: 0%</span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200/60">
+                        <div id="progressBar" class="h-full bg-gradient-to-l from-moe-700 via-teal-500 to-gold-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questions Grid -->
+            <div id="quizContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- ================= TAB 2: CORRECTION CARDS ================= -->
+        <section id="section-correction" class="hidden fade-in">
+            <div class="bg-gradient-to-l from-moe-50 to-amber-50/60 border border-moe-200 rounded-2xl p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-extrabold text-xl text-moe-900 flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles text-gold-500"></i>
+                        بطاقات تصويب الخطأ التفاعلية
+                    </h2>
+                    <p class="text-sm text-slate-600 mt-1">انقر على أي بطاقة لتقلبها وتكشف التصويب الصحيح للعبارة العلمية.</p>
+                </div>
+                <div class="flex gap-2 shrink-0">
+                    <button onclick="flipAllCards(true)" class="bg-moe-700 hover:bg-moe-800 text-white px-4 py-2 rounded-xl text-sm font-bold transition shadow-sm">
+                        <i class="fa-solid fa-eye ml-1"></i>كشف الكل
+                    </button>
+                    <button onclick="flipAllCards(false)" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 px-4 py-2 rounded-xl text-sm font-bold transition">
+                        <i class="fa-solid fa-eye-slash ml-1"></i>إخفاء الكل
+                    </button>
+                </div>
+            </div>
+
+            <div id="correctionCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- ================= TAB 3: COMPARISONS (All 9 Requested Tables) ================= -->
+        <section id="section-comparisons" class="hidden fade-in">
+            <div class="mb-6 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <h2 class="font-extrabold text-xl text-moe-900 flex items-center gap-2">
+                        <i class="fa-solid fa-scale-balanced text-moe-600"></i>
+                        المقارنات والجداول الهامة (9 مقارنات شاملة)
+                    </h2>
+                    <p class="text-sm text-slate-600 mt-1">خلاصة مركزة لأهم جداول المقارنة الواردة في نماذج إجابات الاختبارات المركزية.</p>
+                </div>
+                <span class="text-xs font-bold bg-gold-100 text-gold-600 border border-gold-200 px-3 py-1 rounded-full self-start sm:self-center">
+                    مراجعة ليلة الاختبار
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- 1. التنفس الخلوي والتخمر -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-gradient-to-l from-moe-800 to-moe-600 text-white px-5 py-3.5 font-bold flex items-center justify-between">
+                        <span>1. التنفس الخلوي والتخمر</span>
+                        <i class="fa-solid fa-lungs text-gold-200"></i>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-right">
+                            <thead class="bg-slate-50 text-slate-700 border-b border-slate-200">
+                                <tr>
+                                    <th class="p-3 font-bold">وجه المقارنة</th>
+                                    <th class="p-3 font-bold text-moe-800">التنفس الخلوي</th>
+                                    <th class="p-3 font-bold text-teal-800">التخمر</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr><td class="p-3 font-bold text-slate-600 bg-slate-50/50">الحاجة للأكسجين</td><td class="p-3">يحتاج إلى الأكسجين</td><td class="p-3">لا يحتاج إلى الأكسجين</td></tr>
+                                <tr><td class="p-3 font-bold text-slate-600 bg-slate-50/50">النواتج الثانوية</td><td class="p-3">ثاني أكسيد الكربون + الماء</td><td class="p-3">ثاني أكسيد الكربون والكحول أو حمض اللاكتيك</td></tr>
+                                <tr><td class="p-3 font-bold text-slate-600 bg-slate-50/50">كمية الطاقة</td><td class="p-3">طاقة كبيرة</td><td class="p-3">طاقة قليلة</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 2. البناء الضوئي والتنفس الخلوي -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-gradient-to-l from-emerald-800 to-emerald-600 text-white px-5 py-3.5 font-bold flex items-center justify-between">
+                        <span>2. البناء الضوئي والتنفس الخلوي</span>
+                        <i class="fa-solid fa-leaf text-emerald-200"></i>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-right">
+                            <thead class="bg-slate-50 text-slate-700 border-b border-slate-200">
+                                <tr>
+                                    <th class="p-3 font-bold">وجه المقارنة</th>
+                                    <th class="p-3 font-bold text-emerald-800">البناء الضوئي</th>
+                                    <th class="p-3 font-bold text-amber-800">التنفس الخلوي</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr><td class="p-3 font-bold text-slate-600 bg-slate-50/50">مكان الحدوث</td><td class="p-3">البلاستيدات الخضراء</td><td class="p-3">السيتوبلازم ثم الميتوكندريا</td></tr>
+                                <tr><td class="p-3 font-bold text-slate-600 bg-slate-50/50">مصدر الطاقة</td><td class="p-3">الضوء (الشمس)</td><td class="p-3">الغذاء (سكر الجلوكوز)</td></tr>
+                                <tr><td class="p-3 font-bold text-slate-600 bg-slate-50/50">الهدف منه</td><td class="p-3">صنع الغذاء وإنتاج الأكسجين</td><td class="p-3">إنتاج الطاقة</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 3. الانقسام المتساوي والمنصف -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-gradient-to-l from-teal-800 to-cyan-600 text-white px-5 py-3.5 font-bold flex items-center justify-between">
+                        <span>3. الانقسام المتساوي والمنصف (الاختزالي)</span>
+                        <i class="fa-solid fa-dna text-cyan-200"></i>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-right">
+                            <thead class="bg-slate-50 text-slate-700 border-b border-slate-200">
+                                <tr>
+                                    <th class="p-3 font-bold">وجه المقارنة</th>
+                                    <th class="p-3 font-bold text-teal-800">الانقسام المتساوي</th>
+                                    <th class="p-3 font-bold text-cyan-800">الانقسام المنصف</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr><td class="p-3 font-bold text-slate-600 bg-slate-50/50">أين يحدث؟</td><td class="p-3">الخلايا الجسدية</td><td class="p-3">الخلايا الجنسية</td></tr>
+                                <tr><td class="p-3 font-bold text-slate-600 bg-slate-50/50">الهدف منه</td><td class="p-3">النمو وتعويض التالف</td><td class="p-3">تكوين الأمشاج والتكاثر الجنسي</td></tr>
+                                <tr><td class="p-3 font-bold text-slate-600 bg-slate-50/50">عدد الكروموسومات</td><td class="p-3">نفس العدد الأصلي (2n)</td><td class="p-3">نصف العدد الأصلي (n)</td></tr>
+                                <tr><td class="p-3 font-bold text-slate-600 bg-slate-50/50">الخلايا الناتجة</td><td class="p-3">خليتان</td><td class="p-3">4 خلايا جنسية</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 4. RNA و DNA -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-gradient-to-l from-indigo-800 to-blue-600 text-white px-5 py-3.5 font-bold flex items-center justify-between">
+                        <span>4. الحمض النووي RNA و DNA</span>
+                        <i class="fa-solid fa-microscope text-indigo-200"></i>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-right">
+                            <thead class="bg-slate-50 text-slate-700 border-b border-slate-200">
+                                <tr>
+                                    <th class="p-3 font-bold">وجه المقارنة</th>
+                                    <th class="p-3 font-bold text-indigo-800">DNA</th>
+                                    <th class="p-3 font-bold text-blue-800">RNA</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr><td class="p-3 font-bold text-slate-600 bg-slate-50/50">عدد السلاسل</td><td class="p-3">سلسلتان (لولب مزدوج)</td><td class="p-3">سلسلة واحدة</td></tr>
+                                <tr><td class="p-3 font-bold text-slate-600 bg-slate-50/50">نوع السكر</td><td class="p-3">رايبوزي منقوص الأكسجين</td><td class="p-3">سكر الرايبوز الخماسي</td></tr>
+                                <tr><td class="p-3 font-bold text-slate-600 bg-slate-50/50">القواعد النيتروجينية</td><td class="p-3 font-mono font-bold">G , A , T , C</td><td class="p-3 font-mono font-bold">G , A , U , C</td></tr>
+                                <tr><td class="p-3 font-bold text-slate-600 bg-slate-50/50">مكان الوجود</td><td class="p-3">داخل النواة</td><td class="p-3">النواة والسيتوبلازم</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 5. الموجات الأولية والثانوية -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-gradient-to-l from-amber-700 to-gold-500 text-white px-5 py-3.5 font-bold flex items-center justify-between">
+                        <span>5. الموجات الأولية والثانوية (الزلازل)</span>
+                        <i class="fa-solid fa-wave-square text-amber-100"></i>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-right">
+                            <thead class="bg-slate-50 text-slate-700 border-b border-slate-200">
+                                <tr>
+                                    <th class="p-3 font-bold">وجه المقارنة</th>
+                                    <th class="p-3 font-bold text-amber-800">الموجات الأولية (P)</th>
+                                    <th class="p-3 font-bold text-orange-800">الموجات الثانوية (S)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr><td class="p-3 font-bold text-slate-600 bg-slate-50/50">نوع الموجة</td><td class="p-3">طولية (تضاغطية)</td><td class="p-3">مستعرضة</td></tr>
+                                <tr><td class="p-3 font-bold text-slate-600 bg-slate-50/50">السرعة</td><td class="p-3">أسرع الموجات الزلزالية</td><td class="p-3">أبطأ من الأولية وأسرع من السطحية</td></tr>
+                                <tr><td class="p-3 font-bold text-slate-600 bg-slate-50/50">الأوساط الناقلة</td><td class="p-3">الصلبة والسائلة والغازية</td><td class="p-3">الصخور الصلبة فقط</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 6. البراكين الدرعية والمركبة -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-gradient-to-l from-rose-800 to-red-600 text-white px-5 py-3.5 font-bold flex items-center justify-between">
+                        <span>6. البراكين الدرعية والمركبة</span>
+                        <i class="fa-solid fa-volcano text-rose-200"></i>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-right">
+                            <thead class="bg-slate-50 text-slate-700 border-b border-slate-200">
+                                <tr>
+                                    <th class="p-3 font-bold">وجه المقارنة</th>
+                                    <th class="p-3 font-bold text-rose-800">البراكين الدرعية</th>
+                                    <th class="p-3 font-bold text-red-800">البراكين المركبة</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr><td class="p-3 font-bold text-slate-600 bg-slate-50/50">حدود الصفائح</td><td class="p-3">المتباعدة والبقع الساخنة</td><td class="p-3">المتقاربة</td></tr>
+                                <tr><td class="p-3 font-bold text-slate-600 bg-slate-50/50">الشكل والحجم</td><td class="p-3">واسعة جداً، جوانب قليلة الانحدار</td><td class="p-3">متوسطة إلى كبيرة، حادة الجوانب</td></tr>
+                                <tr><td class="p-3 font-bold text-slate-600 bg-slate-50/50">طبيعة الثوران</td><td class="p-3">هادئ (لابة بازلتية سائلة)</td><td class="p-3">عنيف ومتفجر (غنية بالسليكا)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 7. البحث الوصفي والتجريبي -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-gradient-to-l from-moe-700 to-emerald-600 text-white px-5 py-3.5 font-bold flex items-center justify-between">
+                        <span>7. البحث الوصفي والتجريبي</span>
+                        <i class="fa-solid fa-magnifying-glass text-emerald-200"></i>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-right">
+                            <thead class="bg-slate-50 text-slate-700 border-b border-slate-200">
+                                <tr>
+                                    <th class="p-3 font-bold">وجه المقارنة</th>
+                                    <th class="p-3 font-bold text-moe-800">البحث الوصفي</th>
+                                    <th class="p-3 font-bold text-emerald-800">البحث التجريبي</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr><td class="p-3 font-bold text-slate-600 bg-slate-50/50">آلية الإجابة</td><td class="p-3">من خلال الملاحظة وجمع البيانات</td><td class="p-3">من خلال اختبار الفرضية وإجراء التجارب</td></tr>
+                                <tr><td class="p-3 font-bold text-slate-600 bg-slate-50/50">أدوات مساعدة</td><td class="p-3">النماذج والقياسات الوصفية</td><td class="p-3">العينة الضابطة والمتغيرات</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 8. المنتجات والمستهلكات -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-gradient-to-l from-teal-700 to-green-600 text-white px-5 py-3.5 font-bold flex items-center justify-between">
+                        <span>8. المنتجات والمستهلكات</span>
+                        <i class="fa-solid fa-seedling text-green-200"></i>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-right">
+                            <thead class="bg-slate-50 text-slate-700 border-b border-slate-200">
+                                <tr>
+                                    <th class="p-3 font-bold">وجه المقارنة</th>
+                                    <th class="p-3 font-bold text-green-800">المنتجات</th>
+                                    <th class="p-3 font-bold text-orange-800">المستهلكات</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr><td class="p-3 font-bold text-slate-600 bg-slate-50/50">الحصول على الغذاء</td><td class="p-3">تصنع غذاءها بنفسها</td><td class="p-3">تعتمد على غيرها في الغذاء</td></tr>
+                                <tr><td class="p-3 font-bold text-slate-600 bg-slate-50/50">أمثلة</td><td class="p-3">النباتات، الطحالب</td><td class="p-3">الحيوانات، الإنسان</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 9. الفلزات واللافلزات -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden lg:col-span-2">
+                    <div class="bg-gradient-to-l from-slate-800 to-slate-600 text-white px-5 py-3.5 font-bold flex items-center justify-between">
+                        <span>9. الفلزات واللافلزات</span>
+                        <i class="fa-solid fa-atom text-slate-300"></i>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-right">
+                            <thead class="bg-slate-50 text-slate-700 border-b border-slate-200">
+                                <tr>
+                                    <th class="p-3 font-bold">وجه المقارنة</th>
+                                    <th class="p-3 font-bold text-slate-800">الفلزات</th>
+                                    <th class="p-3 font-bold text-slate-800">اللافلزات</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr><td class="p-3 font-bold text-slate-600 bg-slate-50/50">أوجه التشابه</td><td class="p-3" colspan="2">كلاهما موجود في الجدول الدوري للعناصر</td></tr>
+                                <tr><td class="p-3 font-bold text-slate-600 bg-slate-50/50">المظهر / البريق</td><td class="p-3">لامعة</td><td class="p-3">غير لامعة (باهتة)</td></tr>
+                                <tr><td class="p-3 font-bold text-slate-600 bg-slate-50/50">التوصيل للحرارة والكهرباء</td><td class="p-3">موصلة جيدة للحرارة والكهرباء</td><td class="p-3">رديئة التوصيل للحرارة والكهرباء</td></tr>
+                                <tr><td class="p-3 font-bold text-slate-600 bg-slate-50/50">الطرق والسحب</td><td class="p-3">قابلة للطرق والسحب</td><td class="p-3">هشة وغير قابلة للطرق والسحب</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 4: INTERACTIVE TOOLS ================= -->
+        <section id="section-tools" class="hidden fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+                <!-- TOOL 1: Half-Life Calculator -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="bg-gradient-to-l from-moe-800 to-teal-600 text-white p-5">
+                        <h2 class="font-bold text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-hourglass-half text-gold-200"></i>
+                            حاسبة عمر النصف للنظائر المشعة
+                        </h2>
+                        <p class="text-xs text-emerald-100 mt-1">أدخل القيم أو اختر مثالاً جاهزاً من الاختبارات المركزية لمشاهدة خطوات الحل.</p>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col gap-4">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs font-bold text-slate-500 self-center">أمثلة من الاختبارات:</span>
+                            <button onclick="setHalfLifePreset(100, 5730, 17190)" class="text-xs bg-moe-50 hover:bg-moe-100 text-moe-800 border border-moe-200 font-bold px-3 py-1.5 rounded-lg transition">
+                                الكربون-14 (100 جم)
+                            </button>
+                            <button onclick="setHalfLifePreset(208, 15, 60)" class="text-xs bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-bold px-3 py-1.5 rounded-lg transition">
+                                الصوديوم-24 (208 جم)
+                            </button>
+                            <button onclick="setHalfLifePreset(40, 100, 200)" class="text-xs bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold px-3 py-1.5 rounded-lg transition">
+                                مثال تبوك (40 جم)
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">الكتلة الابتدائية (جم)</label>
+                                <input id="hlInitial" type="number" value="100" min="0.1" step="any" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-moe-500 focus:border-moe-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">فترة عمر النصف</label>
+                                <input id="hlPeriod" type="number" value="5730" min="0.1" step="any" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-moe-500 focus:border-moe-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">الزمن الكلي المنقضي</label>
+                                <input id="hlTotalTime" type="number" value="17190" min="0" step="any" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-moe-500 focus:border-moe-500 outline-none">
+                            </div>
+                        </div>
+
+                        <button onclick="calculateHalfLife()" class="w-full bg-moe-700 hover:bg-moe-800 text-white font-bold py-2.5 rounded-xl transition shadow-sm flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-calculator"></i>
+                            احسب الكتلة المتبقية وخطوات الحل
+                        </button>
+
+                        <div id="hlResult" class="bg-slate-50 border border-slate-200 rounded-xl p-4 mt-1">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TOOL 2: Punnett Square Generator -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="bg-gradient-to-l from-teal-800 to-cyan-600 text-white p-5">
+                        <h2 class="font-bold text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-table-cells text-gold-200"></i>
+                            مربع بانيت التفاعلي (الوراثة)
+                        </h2>
+                        <p class="text-xs text-cyan-100 mt-1">أدخل الطراز الجيني للأبوين لتحديد الطرز الجينية والشكلية والنسب المئوية.</p>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col gap-4">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs font-bold text-slate-500 self-center">أمثلة من الاختبارات:</span>
+                            <button onclick="setPunnettPreset('Bb', 'bb')" class="text-xs bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-bold px-3 py-1.5 rounded-lg transition">
+                                الأرانب (Bb × bb)
+                            </button>
+                            <button onclick="setPunnettPreset('Dd', 'Dd')" class="text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-bold px-3 py-1.5 rounded-lg transition">
+                                تعدد الأصابع (Dd × Dd)
+                            </button>
+                            <button onclick="setPunnettPreset('FF', 'Ff')" class="text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold px-3 py-1.5 rounded-lg transition">
+                                مثال حائل (FF × Ff)
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">الطراز الجيني للأب</label>
+                                <input id="pParent1" type="text" maxlength="2" value="Bb" dir="ltr" class="w-full text-center font-mono font-bold text-lg rounded-xl border border-slate-300 px-3 py-2 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">الطراز الجيني للأم</label>
+                                <input id="pParent2" type="text" maxlength="2" value="bb" dir="ltr" class="w-full text-center font-mono font-bold text-lg rounded-xl border border-slate-300 px-3 py-2 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none">
+                            </div>
+                        </div>
+
+                        <button onclick="generatePunnett()" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold py-2.5 rounded-xl transition shadow-sm flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-play"></i>
+                            تكوين مربع بانيت وحساب النسب
+                        </button>
+
+                        <div id="punnettResult" class="bg-slate-50 border border-slate-200 rounded-xl p-4 mt-1 flex flex-col items-center">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-moe-900 text-emerald-50 border-t-4 border-gold-400 mt-10 py-6 text-center">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col items-center gap-2">
+            <p class="font-extrabold text-sm sm:text-base text-gold-200">
+                جميع الحقوق محفوظة © 1447هـ | إعداد معلم العلوم رضا القطان
+            </p>
+            <p class="text-xs text-emerald-200/80">
+                مراجعة تفاعلية لتجميعات الاختبارات المركزية لمادة العلوم - الصف الثالث المتوسط (الفصل الدراسي الأول)
+            </p>
+        </div>
+    </footer>
+
+    <!-- ================= PRINT OPTIONS MODAL ================= -->
+    <div id="printModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="printModalTitle">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full overflow-hidden fade-in">
+            <div class="bg-gradient-to-l from-moe-900 to-teal-700 text-white px-5 py-4 flex items-center justify-between">
+                <h3 id="printModalTitle" class="font-extrabold text-base flex items-center gap-2">
+                    <i class="fa-solid fa-file-pdf text-gold-300"></i>
+                    خيارات طباعة النموذج (PDF)
+                </h3>
+                <button type="button" onclick="closePrintModal()" class="text-white/80 hover:text-white text-lg cursor-pointer" aria-label="إغلاق">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-3 text-right">
+                <p class="text-xs text-slate-600 font-medium mb-2">اختر المحتوى المطلوب تصديره أو طباعته على ورق A4:</p>
+
+                <label class="flex items-start gap-3 p-3.5 rounded-xl border-2 border-moe-200 bg-moe-50/50 hover:border-moe-500 cursor-pointer transition">
+                    <input type="radio" name="printMode" value="full" checked class="mt-1 accent-moe-700">
+                    <div>
+                        <div class="font-extrabold text-sm text-moe-900">النموذج الكامل مع الإجابات</div>
+                        <div class="text-xs text-slate-600 mt-0.5">يشمل الأسئلة، الإجابات النموذجية، بطاقات التصويب، المقارنات، والأدوات التفاعلية.</div>
+                    </div>
+                </label>
+
+                <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-moe-400 cursor-pointer transition">
+                    <input type="radio" name="printMode" value="questions" class="mt-1 accent-moe-700">
+                    <div>
+                        <div class="font-extrabold text-sm text-slate-800">نموذج الأسئلة فقط (للاختبار)</div>
+                        <div class="text-xs text-slate-600 mt-0.5">يعرض الأسئلة وبطاقات التصويب دون إظهار الإجابات النموذجية.</div>
+                    </div>
+                </label>
+
+                <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-moe-400 cursor-pointer transition">
+                    <input type="radio" name="printMode" value="current" class="mt-1 accent-moe-700">
+                    <div>
+                        <div class="font-extrabold text-sm text-slate-800">التبويب الحالي فقط</div>
+                        <div class="text-xs text-slate-600 mt-0.5">يطبع القسم المفتوح أمامك حالياً بشكل منسق.</div>
+                    </div>
+                </label>
+            </div>
+            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
+                <button type="button" onclick="closePrintModal()" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-200/70 transition cursor-pointer">
+                    إلغاء
+                </button>
+                <button type="button" onclick="executePrint()" class="px-5 py-2 rounded-xl text-sm font-extrabold bg-moe-700 hover:bg-moe-800 text-white shadow-sm transition flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-print"></i>
+                    بدء الطباعة / حفظ PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= DEDICATED A4 PRINT SHEET ================= -->
+    <div id="printSheet" aria-hidden="true"></div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        // بنك الأسئلة (25 سؤال من الاختبارات المركزية)
+        const quizData = [
+            // جدة (9)
+            { id: 1, region: 'جدة', q: 'قام باحث بجمع المعلومات وتسجيلها حول نمو بعض النباتات في الضوء. ما الخطوة التالية التي سيقوم بها الباحث؟', options: ['إجراء التجارب', 'اختبار الفرضية', 'صياغة الفرضية', 'الاستنتاج'], answer: 2 },
+            { id: 2, region: 'جدة', q: 'الظاهرة الطبيعية التي لها قاعدة واسعة جداً، وجوانب قليلة الانحدار، وتتدفق منها اللابة البازلتية تُعرف بـ:', options: ['البراكين الدرعية', 'البراكين المخروطية', 'البقع الساخنة', 'ثوران الشقوق'], answer: 0 },
+            { id: 3, region: 'جدة', q: 'أحد العوامل التالية تؤدي غالباً إلى تشكل بركان مرتفع شديد الانفجار:', options: ['صهارة منخفضة السليكا وغنية بالحديد', 'صهارة منخفضة اللزوجة وقليلة الغازات', 'صهارة سائلة ومنخفضة الضغط', 'صهارة غنية بالسليكا عالية اللزوجة'], answer: 3 },
+            { id: 4, region: 'جدة', q: 'حركة جزيئات كبيرة نسبياً تمر عبر الغشاء البلازمي بمساعدة بروتينات ناقلة دون استهلاك طاقة:', options: ['الانتشار', 'الانتشار المدعوم', 'النقل النشط', 'الخاصية الأسموزية'], answer: 1 },
+            { id: 5, region: 'جدة', q: 'تنقل الشفرة الخاصة بصنع البروتين من النواة إلى الرايبوسومات بواسطة:', options: ['DNA', 'mRNA', 'tRNA', 'rRNA'], answer: 1 },
+            { id: 6, region: 'جدة', q: 'إذا كان تسلسل القواعد النيتروجينية في DNA هو TAGCTC فما الترتيب في السلسلة المقابلة؟', options: ['TAGCAG', 'AUCGUG', 'ATCGAG', 'UAGCAT'], answer: 2 },
+            { id: 7, region: 'جدة', q: 'النظير الأنسب لتحديد العمر التقريبي لتمثال قديم مصنوع من مادة صخرية:', options: ['الكربون - 14', 'اليورانيوم - 238', 'اليود - 131', 'تكنيتيوم - 99'], answer: 1 },
+            { id: 8, region: 'جدة', q: 'ما المجموعة الفلزية الأكثر نشاطاً كيميائياً؟', options: ['القلوية', 'القلوية الأرضية', 'الهالوجينات', 'الغازات النبيلة'], answer: 0 },
+            { id: 9, region: 'جدة', q: 'حدد رقم الدورة والمجموعة لعنصر الفلور (F):', options: ['الدورة الأولى - المجموعة 5', 'الدورة الثانية - المجموعة 17', 'الدورة الأولى - المجموعة 16', 'الدورة الثانية - المجموعة 2'], answer: 1 },
+            // تبوك (5)
+            { id: 10, region: 'تبوك', q: 'عند اختبار تأثير مضادات حيوية مختلفة على نمو البكتيريا، فإن المضادات الحيوية تمثل:', options: ['العينة الضابطة', 'الفرضية', 'العامل الثابت', 'المتغير المستقل'], answer: 3 },
+            { id: 11, region: 'تبوك', q: 'إذا كانت فترة عمر النصف لنظير مشع 100 سنة ولدينا 40 جم فكم يتبقى منه بعد 200 سنة؟', options: ['10 جم', '20 جم', '40 جم', '120 جم'], answer: 0 },
+            { id: 12, region: 'تبوك', q: 'تتكاثر الهيدرا تكاثراً:', options: ['جنسياً بالانشطار', 'لا جنسياً بالانشطار', 'لا جنسياً بالتبرعم', 'جنسياً بالتبرعم'], answer: 2 },
+            { id: 13, region: 'تبوك', q: 'أي مما يلي يقلق العلماء أكثر عندما يستخدمون الإنترنت؟', options: ['السرعة', 'توافر المعلومات', 'دقة المعلومات وصحتها', 'اللغة'], answer: 2 },
+            { id: 14, region: 'تبوك', q: 'أي الإجراءات التالية ينبغي اتباعها للتحقق من صحة نتائج التجربة؟', options: ['تعميم النتائج', 'إجراء عدة محاولات', 'اختيار فرضيتين', 'التحيز في الإجراءات'], answer: 1 },
+            // الشرقية (5)
+            { id: 15, region: 'الشرقية', q: 'أي الفلزات القلوية الآتية أكثر نشاطاً كيميائياً؟', options: ['Li', 'Na', 'K', 'Cs'], answer: 3 },
+            { id: 16, region: 'الشرقية', q: 'ما أهمية المحفزات في التفاعل الكيميائي؟', options: ['تزيد من فترة صلاحية الطعام', 'تقلل من فترة صلاحية الطعام', 'تقلل من سرعة التفاعل الكيميائي', 'تزيد من سرعة التفاعل الكيميائي'], answer: 3 },
+            { id: 17, region: 'الشرقية', q: 'أي مما يأتي يستخدم لقياس حجم السائل؟', options: ['المخبار المدرج', 'الميزان', 'مقياس الحرارة', 'المسطرة'], answer: 0 },
+            { id: 18, region: 'الشرقية', q: 'تتضاعف الكروموسومات عندما يتضاعف DNA في الخلية في:', options: ['الميتوكندريا', 'السيتوبلازم', 'داخل النواة', 'خارج النواة'], answer: 2 },
+            { id: 19, region: 'الشرقية', q: 'تتكون نواة الذرة من:', options: ['البروتونات والنيوترونات', 'البروتونات فقط', 'النيوترونات فقط', 'الإلكترونات'], answer: 0 },
+            // الأحساء وحائل (6)
+            { id: 20, region: 'الأحساء وحائل', q: 'ما سبب تكون براكين جزر هاواي؟', options: ['منطقة الانهدام', 'البقعة الساخنة', 'حدود الصفائح المتباعدة', 'حدود الصفائح المتقاربة'], answer: 1 },
+            { id: 21, region: 'الأحساء وحائل', q: 'أي الموجات الزلزالية ينتقل في باطن الأرض بسرعة أكبر؟', options: ['الموجات السطحية', 'الموجات الثانوية', 'الموجات الأولية', 'تسونامي'], answer: 2 },
+            { id: 22, region: 'الأحساء وحائل', q: 'أقل الموجات الزلزالية سرعة وأكثرها دماراً هي:', options: ['الأولية', 'الثانوية', 'السطحية', 'التسونامي'], answer: 2 },
+            { id: 23, region: 'الأحساء وحائل', q: 'إذا كان العدد الكتلي لنظير الكربون 14 والذري 6 فإن عدد النيوترونات يساوي:', options: ['6', '8', '14', '20'], answer: 1 },
+            { id: 24, region: 'الأحساء وحائل', q: 'إذا كان العدد الذري للبورون 5 فإن نظير بورون-11 يتكون من:', options: ['5 نيوترونات', '11 إلكتروناً', '5 بروتونات و 6 نيوترونات', '6 بروتونات و 5 نيوترونات'], answer: 2 },
+            { id: 25, region: 'الأحساء وحائل', q: 'الصدع العادي يحدث بسبب التعرض لقوى:', options: ['الضغط', 'القص', 'الشد', 'الدفع'], answer: 2 }
+        ];
+
+        // بطاقات تصويب الخطأ
+        const correctionData = [
+            { wrong: 'ينتج الصدع الانزلاقي من تعرض الصخور لإجهاد ضغط.', highlight: 'ضغط', right: 'قص', region: 'جدة' },
+            { wrong: 'تتكاثر البكتيريا لا جنسياً بالتبرعم.', highlight: 'بالتبرعم', right: 'بالانشطار', region: 'جدة' },
+            { wrong: 'تحدث معظم الزلازل والبراكين عند حدود الاستواء.', highlight: 'الاستواء', right: 'الصفائح الأرضية', region: 'جدة' },
+            { wrong: 'استنتج دالتون أن هناك جسيمات أصغر من الذرة.', highlight: 'دالتون', right: 'طومسون', region: 'جدة' },
+            { wrong: 'يتكون جسيم ألفا من بروتونين وإلكترونين.', highlight: 'إلكترونين', right: 'نيوترونين', region: 'تبوك' },
+            { wrong: 'يستخدم مقياس ريختر لقياس شدة الزلزال.', highlight: 'شدة', right: 'قوة', region: 'تبوك' },
+            { wrong: 'تسمى المجموعات 3-12 العناصر الممثلة.', highlight: 'الممثلة', right: 'الانتقالية', region: 'تبوك' },
+            { wrong: 'تتكون حفر الانهدام عند حدود الصفائح المتقاربة.', highlight: 'المتقاربة', right: 'المتباعدة', region: 'الشرقية' },
+            { wrong: 'تحتاج عمليات الأيض إلى الأملاح لإتمام التفاعل وتنشيطه.', highlight: 'الأملاح', right: 'الإنزيمات', region: 'الشرقية' },
+            { wrong: 'اللابة عبارة عن صهارة ساكنة في باطن الأرض.', highlight: 'ساكنة في باطن الأرض', right: 'متدفقة على سطح الأرض', region: 'الأحساء' }
+        ];
+
+        let currentRegion = 'الكل';
+        let userAnswers = {};
+
+        // تبديل التبويبات
+        function switchTab(tabName) {
+            const sections = ['quiz', 'correction', 'comparisons', 'tools'];
+            sections.forEach(s => {
+                document.getElementById(`section-${s}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-${s}`);
+                btn.className = 'tab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl font-bold text-sm transition-all flex items-center gap-2 bg-white/10 text-white hover:bg-white/20';
+            });
+            document.getElementById(`section-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.className = 'tab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl font-bold text-sm transition-all flex items-center gap-2 bg-white text-moe-900 shadow-sm';
+        }
+
+        // تصفية وعرض الأسئلة
+        function filterQuiz(region) {
+            currentRegion = region;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.region === region) {
+                    btn.className = 'filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition bg-moe-700 text-white shadow-sm';
+                } else {
+                    btn.className = 'filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-moe-100 hover:text-moe-900';
+                }
+            });
+            renderQuiz();
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            const filtered = currentRegion === 'الكل' ? quizData : quizData.filter(item => item.region === currentRegion);
+            const letters = ['أ', 'ب', 'ج', 'د'];
+
+            container.innerHTML = filtered.map(item => {
+                const chosen = userAnswers[item.id];
+                const isAnswered = chosen !== undefined;
+                const regionBadge =
+                    item.region === 'جدة' ? 'bg-emerald-50 text-emerald-800 border-emerald-200' :
+                    item.region === 'تبوك' ? 'bg-sky-50 text-sky-800 border-sky-200' :
+                    item.region === 'الشرقية' ? 'bg-indigo-50 text-indigo-800 border-indigo-200' :
+                    'bg-amber-50 text-amber-800 border-amber-200';
+
+                const optionsHtml = item.options.map((opt, idx) => {
+                    let btnClass = 'w-full text-right px-4 py-2.5 rounded-xl border text-sm font-medium transition flex items-center justify-between gap-2 ';
+                    let iconHtml = '';
+
+                    if (!isAnswered) {
+                        btnClass += 'border-slate-200 bg-slate-50/70 hover:bg-moe-50 hover:border-moe-300 text-slate-700 cursor-pointer';
+                    } else if (idx === item.answer) {
+                        btnClass += 'border-emerald-400 bg-emerald-50 text-emerald-900 font-bold';
+                        iconHtml = '<i class="fa-solid fa-circle-check text-emerald-600 text-base"></i>';
+                    } else if (idx === chosen) {
+                        btnClass += 'border-rose-400 bg-rose-50 text-rose-900 font-bold';
+                        iconHtml = '<i class="fa-solid fa-circle-xmark text-rose-600 text-base"></i>';
+                    } else {
+                        btnClass += 'border-slate-100 bg-slate-50 text-slate-400 opacity-70';
+                    }
+
+                    return `
+                        <button ${isAnswered ? 'disabled' : `onclick="selectAnswer(${item.id}, ${idx})"`} class="${btnClass}">
+                            <span class="flex items-center gap-2.5">
+                                <span class="w-6 h-6 rounded-lg bg-white border border-slate-200 text-xs font-bold flex items-center justify-center shrink-0">${letters[idx]}</span>
+                                <span>${opt}</span>
+                            </span>
+                            ${iconHtml}
+                        </button>
+                    `;
+                }).join('');
+
+                return `
+                    <article class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:shadow-md transition-shadow">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-full border ${regionBadge}">نموذج ${item.region}</span>
+                                <span class="text-xs font-bold text-slate-400">سؤال #${item.id}</span>
+                            </div>
+                            <h3 class="font-bold text-slate-800 text-sm sm:text-base leading-relaxed">${item.q}</h3>
+                        </div>
+                        <div class="flex flex-col gap-2">${optionsHtml}</div>
+                    </article>
+                `;
+            }).join('');
+
+            updateScoreUI();
+        }
+
+        function selectAnswer(qId, optIdx) {
+            if (userAnswers[qId] !== undefined) return;
+            userAnswers[qId] = optIdx;
+            renderQuiz();
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            renderQuiz();
+        }
+
+        function updateScoreUI() {
+            let correctCount = 0;
+            const answeredCount = Object.keys(userAnswers).length;
+            quizData.forEach(item => {
+                if (userAnswers[item.id] === item.answer) correctCount++;
+            });
+            const total = quizData.length;
+            const pctAnswered = Math.round((answeredCount / total) * 100);
+            const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+
+            document.getElementById('scoreValue').textContent = correctCount;
+            document.getElementById('answeredTotal').textContent = total;
+            document.getElementById('headerScoreBadge').textContent = `النتيجة: ${correctCount} / ${total}`;
+            document.getElementById('progressText').textContent = `تمت الإجابة على ${answeredCount} من ${total} سؤال`;
+            document.getElementById('accuracyText').textContent = `نسبة الإتقان: ${accuracy}%`;
+            document.getElementById('progressBar').style.width = `${pctAnswered}%`;
+        }
+
+        // عرض بطاقات تصويب الخطأ
+        function renderCorrectionCards() {
+            const container = document.getElementById('correctionCardsContainer');
+            container.innerHTML = correctionData.map((card, i) => {
+                const highlighted = card.wrong.replace(card.highlight, `<span class="underline decoration-rose-500 decoration-2 font-extrabold text-rose-600">${card.highlight}</span>`);
+                return `
+                    <div class="flip-card h-44 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner shadow-sm rounded-2xl">
+                            <div class="flip-card-front bg-white border border-slate-200 p-5 flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-0.5 rounded-full">صوّب الخطأ #${i + 1}</span>
+                                    <span class="text-[11px] font-bold text-slate-400">${card.region}</span>
+                                </div>
+                                <p class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed text-center">${highlighted}</p>
+                                <div class="text-center text-xs text-moe-700 font-bold flex items-center justify-center gap-1">
+                                    <i class="fa-solid fa-hand-pointer"></i> انقر لإظهار التصويب
+                                </div>
+                            </div>
+                            <div class="flip-card-back bg-gradient-to-br from-moe-800 to-teal-600 text-white p-5 flex flex-col items-center justify-center text-center gap-2 border-2 border-gold-400/50">
+                                <span class="text-xs bg-gold-400 text-moe-900 px-3 py-0.5 rounded-full font-extrabold">التصويب الصحيح</span>
+                                <p class="text-xl sm:text-2xl font-extrabold tracking-wide">${card.right}</p>
+                                <span class="text-[11px] text-emerald-100 mt-1">انقر للعودة للعبارة</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function flipAllCards(showBack) {
+            document.querySelectorAll('.flip-card').forEach(card => {
+                if (showBack) card.classList.add('flipped');
+                else card.classList.remove('flipped');
+            });
+        }
+
+        // حاسبة عمر النصف
+        function setHalfLifePreset(initial, period, totalTime) {
+            document.getElementById('hlInitial').value = initial;
+            document.getElementById('hlPeriod').value = period;
+            document.getElementById('hlTotalTime').value = totalTime;
+            calculateHalfLife();
+        }
+
+        function formatNum(num) {
+            return Number.isInteger(num) ? num : parseFloat(num.toFixed(3));
+        }
+
+        function calculateHalfLife() {
+            const initial = parseFloat(document.getElementById('hlInitial').value);
+            const period = parseFloat(document.getElementById('hlPeriod').value);
+            const totalTime = parseFloat(document.getElementById('hlTotalTime').value);
+            const resultDiv = document.getElementById('hlResult');
+
+            if (isNaN(initial) || isNaN(period) || isNaN(totalTime) || initial <= 0 || period <= 0 || totalTime < 0) {
+                resultDiv.innerHTML = '<p class="text-sm text-rose-600 font-bold text-center">يرجى إدخال أرقام صحيحة موجبة.</p>';
+                return;
+            }
+
+            const n = totalTime / period;
+            const remaining = initial / Math.pow(2, n);
+
+            let stepsHtml = '';
+            const fullSteps = Math.floor(n);
+            if (Number.isInteger(n) && n <= 10) {
+                let chain = [formatNum(initial) + ' جم'];
+                let current = initial;
+                for (let i = 1; i <= fullSteps; i++) {
+                    current = current / 2;
+                    chain.push(formatNum(current) + ' جم');
+                }
+                stepsHtml = `<div class="mt-3 pt-3 border-t border-slate-200 text-xs text-slate-600">
+                    <span class="font-bold block mb-1.5 text-slate-700">مسار التناقص:</span>
+                    <div class="flex flex-wrap items-center gap-1.5 font-bold text-moe-800" dir="rtl">
+                        ${chain.map((val, idx) => `<span class="bg-white border border-moe-200 px-2 py-0.5 rounded-md">${val}</span>${idx < chain.length - 1 ? '<i class="fa-solid fa-arrow-left text-slate-400 text-[10px]"></i>' : ''}`).join('')}
+                    </div>
+                </div>`;
+            }
+
+            resultDiv.innerHTML = `
+                <div class="grid grid-cols-2 gap-3 text-center">
+                    <div class="bg-white border border-slate-200 rounded-xl p-3">
+                        <span class="block text-xs text-slate-500 font-bold">عدد فترات عمر النصف (n)</span>
+                        <span class="text-xl font-extrabold text-moe-800 mt-1 block">${formatNum(n)} فترة</span>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+                        <span class="block text-xs text-emerald-700 font-bold">الكتلة المتبقية</span>
+                        <span class="text-xl font-extrabold text-emerald-900 mt-1 block">${formatNum(remaining)} جم</span>
+                    </div>
+                </div>
+                <div class="mt-3 text-xs text-slate-600 bg-white rounded-lg p-2.5 border border-slate-200">
+                    <div>• عدد الفترات = الزمن الكلي ÷ فترة عمر النصف = <b>${totalTime} ÷ ${period} = ${formatNum(n)}</b></div>
+                    <div class="mt-1">• الكتلة المتبقية = الكتلة الابتدائية ÷ (2<sup>${formatNum(n)}</sup>) = <b>${formatNum(remaining)} جم</b></div>
+                </div>
+                ${stepsHtml}
+            `;
+        }
+
+        // مربع بانيت التفاعلي
+        function setPunnettPreset(p1, p2) {
+            document.getElementById('pParent1').value = p1;
+            document.getElementById('pParent2').value = p2;
+            generatePunnett();
+        }
+
+        function generatePunnett() {
+            const p1 = document.getElementById('pParent1').value.trim();
+            const p2 = document.getElementById('pParent2').value.trim();
+            const out = document.getElementById('punnettResult');
+
+            if (p1.length !== 2 || p2.length !== 2 || !/^[a-zA-Z]{2}$/.test(p1) || !/^[a-zA-Z]{2}$/.test(p2)) {
+                out.innerHTML = '<p class="text-sm text-rose-600 font-bold text-center">يرجى إدخال حرفين إنجليزيين لكل أب (مثال: Bb و bb).</p>';
+                return;
+            }
+
+            const a1 = [p1[0], p1[1]];
+            const a2 = [p2[0], p2[1]];
+            const combine = (x, y) => {
+                if (x === x.toUpperCase() && y === y.toLowerCase()) return x + y;
+                if (y === y.toUpperCase() && x === x.toLowerCase()) return y + x;
+                return [x, y].sort().join('');
+            };
+
+            const grid = [
+                [combine(a1[0], a2[0]), combine(a1[1], a2[0])],
+                [combine(a1[0], a2[1]), combine(a1[1], a2[1])]
+            ];
+
+            const flat = [...grid[0], ...grid[1]];
+            const counts = {};
+            let dominantCount = 0;
+            let recessiveCount = 0;
+
+            flat.forEach(g => {
+                counts[g] = (counts[g] || 0) + 1;
+                if (g !== g.toLowerCase()) dominantCount++;
+                else recessiveCount++;
+            });
+
+            const genotypeBadges = Object.entries(counts).map(([g, c]) => `
+                <span class="bg-white border border-slate-200 px-3 py-1 rounded-lg text-xs font-bold">
+                    <span class="font-mono text-teal-800">${g}</span>: ${(c / 4) * 100}% (${c}/4)
+                </span>
+            `).join('');
+
+            out.innerHTML = `
+                <div class="w-full max-w-xs" dir="ltr">
+                    <table class="w-full border-collapse text-center font-mono text-base font-bold">
+                        <thead>
+                            <tr>
+                                <th class="w-12 h-10 bg-slate-100 border border-slate-300 text-xs text-slate-500">×</th>
+                                <th class="h-10 bg-teal-100 border border-slate-300 text-teal-900">${a1[0]}</th>
+                                <th class="h-10 bg-teal-100 border border-slate-300 text-teal-900">${a1[1]}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th class="h-12 bg-cyan-100 border border-slate-300 text-cyan-900">${a2[0]}</th>
+                                <td class="h-12 bg-white border border-slate-300 text-slate-800">${grid[0][0]}</td>
+                                <td class="h-12 bg-white border border-slate-300 text-slate-800">${grid[0][1]}</td>
+                            </tr>
+                            <tr>
+                                <th class="h-12 bg-cyan-100 border border-slate-300 text-cyan-900">${a2[1]}</th>
+                                <td class="h-12 bg-white border border-slate-300 text-slate-800">${grid[1][0]}</td>
+                                <td class="h-12 bg-white border border-slate-300 text-slate-800">${grid[1][1]}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-4 w-full text-center">
+                    <div class="text-xs font-bold text-slate-600 mb-2">الطرز الجينية الناتجة:</div>
+                    <div class="flex flex-wrap justify-center gap-2">${genotypeBadges}</div>
+                    <div class="mt-3 grid grid-cols-2 gap-2 text-xs font-bold">
+                        <div class="bg-emerald-50 text-emerald-800 border border-emerald-200 py-1.5 px-2 rounded-lg">
+                            الطراز الشكلي السائد: ${(dominantCount / 4) * 100}%
+                        </div>
+                        <div class="bg-amber-50 text-amber-800 border border-amber-200 py-1.5 px-2 rounded-lg">
+                            الطراز الشكلي المتنحي: ${(recessiveCount / 4) * 100}%
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // إدارة نافذة وتنسيق طباعة PDF
+        let activeTabKey = 'quiz';
+        const originalSwitchTab = switchTab;
+        switchTab = function(tabName) {
+            activeTabKey = tabName;
+            originalSwitchTab(tabName);
+        };
+
+        function openPrintModal(defaultMode) {
+            const modal = document.getElementById('printModal');
+            if (defaultMode) {
+                const radio = modal.querySelector(`input[name="printMode"][value="${defaultMode}"]`);
+                if (radio) radio.checked = true;
+            }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePrintModal() {
+            const modal = document.getElementById('printModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function buildPrintSheet(mode) {
+            const letters = ['أ', 'ب', 'ج', 'د'];
+            const includeAnswers = mode === 'full';
+            const hlInitial = document.getElementById('hlInitial')?.value || '100';
+            const hlPeriod = document.getElementById('hlPeriod')?.value || '5730';
+            const hlTotalTime = document.getElementById('hlTotalTime')?.value || '17190';
+            const p1 = document.getElementById('pParent1')?.value || 'Bb';
+            const p2 = document.getElementById('pParent2')?.value || 'bb';
+
+            const headerHtml = `
+                <div style="border:2px solid #0d4a46;border-radius:12px;padding:14px 18px;margin-bottom:16px;background:#eefaf8;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #aae5db;padding-bottom:8px;margin-bottom:8px;">
+                        <div>
+                            <div style="font-size:15pt;font-weight:900;color:#093532;">مراجعة الاختبارات المركزية — مادة العلوم (الصف الثالث المتوسط)</div>
+                            <div style="font-size:10pt;color:#12615c;font-weight:700;">الفصل الدراسي الأول ١٤٤٧هـ • إعداد معلم العلوم رضا القطان</div>
+                        </div>
+                        <div style="background:#f5b942;color:#093532;font-weight:900;font-size:9.5pt;padding:5px 12px;border-radius:999px;">
+                            ${mode === 'questions' ? 'نموذج الأسئلة فقط' : mode === 'current' ? 'التبويب الحالي' : 'النموذج الكامل مع الإجابات'}
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:18px;font-size:9.5pt;color:#334155;">
+                        <span>الاسم: .................................</span>
+                        <span>الشعبة: ...........</span>
+                        <span>الدرجة: ....... / 25</span>
+                    </div>
+                </div>
+            `;
+
+            const quizHtml = `
+                <div class="print-avoid-break" style="margin-bottom:18px;">
+                    <h2 style="font-size:12.5pt;font-weight:900;color:#0d4a46;margin-bottom:8px;">أولاً: بنك الأسئلة الاختيارية (${quizData.length} سؤالاً)</h2>
+                    ${quizData.map((q, idx) => `
+                        <div class="print-avoid-break" style="border:1px solid #cbd5e1;border-radius:8px;padding:8px 12px;margin-bottom:8px;">
+                            <div style="font-weight:800;font-size:10.5pt;margin-bottom:4px;">${idx + 1}. ${q.q} <span style="color:#64748b;font-size:8.5pt;">(${q.region})</span></div>
+                            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;font-size:9.5pt;">
+                                ${q.options.map((opt, oIdx) => {
+                                    const isCorrect = includeAnswers && oIdx === q.answer;
+                                    return `<div style="${isCorrect ? 'font-weight:900;color:#065f46;background:#d1fae5;padding:2px 6px;border-radius:4px;' : ''}">${letters[oIdx]}) ${opt}${isCorrect ? ' ✓' : ''}</div>`;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            const correctionsHtml = `
+                <div class="print-page-break print-avoid-break" style="margin-bottom:18px;">
+                    <h2 style="font-size:12.5pt;font-weight:900;color:#0d4a46;margin-bottom:8px;">ثانياً: بطاقات تصويب الخطأ</h2>
+                    <table>
+                        <thead>
+                            <tr style="background:#eefaf8;color:#093532;">
+                                <th style="width:6%;">#</th>
+                                <th style="width:46%;">العبارة (الكلمة المخطوءة)</th>
+                                <th style="width:16%;">الخطأ</th>
+                                ${includeAnswers ? '<th style="width:32%;">التصويب الصحيح</th>' : ''}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${correctionData.map((c, i) => `
+                                <tr>
+                                    <td>${i + 1}</td>
+                                    <td>${c.wrong}</td>
+                                    <td>${c.highlight}</td>
+                                    ${includeAnswers ? `<td style="font-weight:800;color:#0f766e;">${c.right}</td>` : ''}
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            const comparisonsSource = document.getElementById('section-comparisons')?.innerHTML || '';
+            const comparisonsHtml = `
+                <div class="print-page-break" style="margin-bottom:18px;">
+                    ${comparisonsSource}
+                </div>
+            `;
+
+            const toolsHtml = `
+                <div class="print-page-break print-avoid-break">
+                    <h2 style="font-size:12.5pt;font-weight:900;color:#0d4a46;margin-bottom:8px;">رابعاً: ملخص الأدوات التفاعلية</h2>
+                    <table>
+                        <thead>
+                            <tr style="background:#eefaf8;color:#093532;">
+                                <th>الأداة</th>
+                                <th>المدخلات المسجلة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="font-weight:800;">حاسبة عمر النصف</td>
+                                <td>الكتلة الابتدائية: ${hlInitial} جم • فترة عمر النصف: ${hlPeriod} • الزمن الكلي: ${hlTotalTime}</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:800;">مربع بانيت الوراثي</td>
+                                <td>الأب: ${p1} × الأم: ${p2}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            let bodyHtml = '';
+            if (mode === 'full') {
+                bodyHtml = quizHtml + correctionsHtml + comparisonsHtml + toolsHtml;
+            } else if (mode === 'questions') {
+                bodyHtml = quizHtml + correctionsHtml;
+            } else {
+                if (activeTabKey === 'quiz') bodyHtml = quizHtml;
+                else if (activeTabKey === 'correction') bodyHtml = correctionsHtml;
+                else if (activeTabKey === 'comparisons') bodyHtml = comparisonsHtml;
+                else bodyHtml = toolsHtml;
+            }
+
+            const footerHtml = `
+                <div style="margin-top:16px;padding-top:8px;border-top:2px solid #f5b942;display:flex;justify-content:space-between;font-size:9pt;color:#475569;">
+                    <span>إعداد معلم العلوم رضا القطان</span>
+                    <span>مراجعة الاختبارات المركزية — علوم ثالث متوسط (ف1 - 1447هـ)</span>
+                </div>
+            `;
+
+            return headerHtml + bodyHtml + footerHtml;
+        }
+
+        function executePrint() {
+            const selected = document.querySelector('input[name="printMode"]:checked')?.value || 'full';
+            const printSheet = document.getElementById('printSheet');
+            printSheet.innerHTML = buildPrintSheet(selected);
+            closePrintModal();
+            setTimeout(() => {
+                window.print();
+            }, 120);
+        }
+
+        // التشغيل الأولي عند تحميل الصفحة
+        window.onload = function () {
+            renderQuiz();
+            renderCorrectionCards();
+            calculateHalfLife();
+            generatePunnett();
+        };
+    </script>
+</body>
+</html>
